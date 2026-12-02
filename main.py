@@ -8,9 +8,7 @@ def main():
     try:
         tournament = load_tournament()
     except Error as error:
-        raise SystemExit(
-            f"Impossible d'ouvrir la base du tournoi ({error})."
-        ) from error
+        raise SystemExit(f"Impossible d'ouvrir la base du tournoi ({error}).") from error
 
     TableTennisTournamentManager(tournament=tournament).run()
 
