@@ -43,7 +43,7 @@ class Bracket:
     def remove_player(self, licence_number) -> None:
         index = self.is_player_in(licence_number)
         if index != -1:
-            self.players.remove(index)
+            self.__players.pop(index)
 
     def add_player(self, player: Player) -> None:
         self.__players.append(player)
