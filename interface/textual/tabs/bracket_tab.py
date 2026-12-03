@@ -6,8 +6,8 @@ from textual.widgets import DataTable, Select, Static
 
 from domain.bracket import Bracket
 from domain.enums import BracketType
-from interface.widgets.final_phase_tree import FinalPhaseTree
-from interface.widgets.score_modal import ScoreModal
+from interface.textual.widgets.final_phase_tree import FinalPhaseTree
+from interface.textual.widgets.score_modal import ScoreModal
 
 
 class BracketTab(Container):

@@ -4,8 +4,8 @@ from textual.app import ComposeResult
 from textual.containers import Container, VerticalScroll
 from textual.widgets import Button
 
-from interface.screens.database_screen import DatabaseScreen
-from interface.screens.player_screens import PlayerScreen
+from interface.textual.screens.database_screen import DatabaseScreen
+from interface.textual.screens.player_screens import PlayerScreen
 from test.generate_result import generate_for_pools
 
 

@@ -8,7 +8,7 @@ from textual.widgets import Button, Checkbox, Footer, Header, Input, Label, Stat
 
 from domain.error import ExistingLicenceError, InvalidBirthdateError, InvalidLicenceFormatError, InvalidRankingError
 from domain.player import Player
-from interface.widgets.confirm_modal import ConfirmModal
+from interface.textual.widgets.confirm_modal import ConfirmModal
 
 
 # Validators to check if input isn't empty, licence number and date at asked format
@@ -20,10 +20,10 @@ class NotEmpty(Validator):
 
 
 class LicenceNumber(Validator):
-    def __init__(self, tournament, current_licence: str | None = None):
+    def __init__(self, tournament, current_player: Player | None = None):
         super().__init__()
         self.tournament = tournament
-        self.current_licence = current_licence
+        self.current_licence = current_player.licence_number if current_player else None
 
     def validate(self, value: str) -> ValidationResult:
         try:
@@ -67,7 +67,7 @@ class AddPlayerForm(Screen[bool]):
             (
                 "licence_number",
                 "Numéro de licence",
-                [LicenceNumber(self.app.tournament, current_player.licence_number)],
+                [LicenceNumber(self.app.tournament, current_player)],
             ),
             ("firstname", "Prénom", [NotEmpty()]),
             ("lastname", "Nom", [NotEmpty()]),
