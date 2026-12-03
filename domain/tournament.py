@@ -13,8 +13,8 @@ from domain.player import Player
 
 
 class Tournament:
-    def __init__(self):
-        self.__all_players: list[Player] = []
+    def __init__(self, players: list[Player] = None):  # list[Player] for test if player exists
+        self.__all_players: list[Player] = list(players) if players else []
         self.__brackets = [Bracket(bracket_type) for bracket_type in BracketType]
 
     @property
@@ -48,7 +48,7 @@ class Tournament:
         PRE  :  Le numéro de la licence (licence_number) doit être composé  de 8 chiffres.
                 Le numéro de la licence (licence_number) ne doit pas déjà présente dans la liste des participants.
                 Le classement fédéral (federation_ranking) doit être une valeur valide (RM-01).
-        POST :  Ajoute un nouveau participant dans la liste des joueurs (aussi directement dans la db).
+        POST :  Ajoute un nouveau participant dans la liste des joueurs (directement dans la db).
                 Ne revoie rien
         """
         add_player_to_db(
