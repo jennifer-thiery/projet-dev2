@@ -8,10 +8,10 @@ from domain.player import Player
 
 bracket = None
 players = [
-    Player(12345678, "Chales", "l'éclair", datetime.datetime(2020, 5, 17), "NC", "100", "Monemail", "67", True),
-    Player(87654321, "Natan", "oiseaux", datetime.datetime(2020, 5, 17), "NC", "100", "Monemail", "67", True),
-    Player(14253678, "lui", "de lippel", datetime.datetime(2020, 5, 17), "NC", "100", "Monemail", "67", True),
-    Player(41258693, "Natan", "oiseaux", datetime.datetime(2020, 5, 17), "NC", "100", "Monemail", "67", True),
+    Player(12345678, "Chales", "l'éclair", datetime.datetime(2020, 5, 17), "TTC LLN", "NC", "Monemail", "67", True),
+    Player(87654321, "Natan", "oiseaux", datetime.datetime(2020, 5, 17), "TTC LLN", "NC", "Monemail", "67", True),
+    Player(14253678, "lui", "de lippel", datetime.datetime(2020, 5, 17), "TTC LLN", "NC", "Monemail", "67", True),
+    Player(41258693, "Natan", "oiseaux", datetime.datetime(2020, 5, 17), "TTC LLN", "NC", "Monemail", "67", True),
 ]
 
 
