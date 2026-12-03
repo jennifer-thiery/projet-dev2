@@ -11,9 +11,9 @@ from textual.widgets import Button, Footer, Header, Static
 from data.action_db_players import import_players_to_db
 from data.database import reset_database
 from domain.enums import FederationRanking
-from interface.widgets.confirm_modal import ConfirmModal
+from interface.textual.widgets.confirm_modal import ConfirmModal
 
-PLAYERS_FILE = Path(__file__).resolve().parents[2] / "data" / "all_players.json"
+PLAYERS_FILE = Path(__file__).resolve().parents[3] / "data" / "all_players.json"
 
 
 def read_players():

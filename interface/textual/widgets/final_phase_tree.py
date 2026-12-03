@@ -8,7 +8,7 @@ from domain.bracket import Bracket
 from domain.enums import BracketType, MatchType
 from domain.match import Match
 from domain.player import Player
-from interface.widgets.score_modal import ScoreModal
+from interface.textual.widgets.score_modal import ScoreModal
 
 
 class MatchCard(Static, can_focus=True):

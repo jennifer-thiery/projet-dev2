@@ -5,7 +5,7 @@ from textual.containers import VerticalScroll
 from textual.screen import Screen
 from textual.widgets import Button, DataTable, Footer, Header
 
-from interface.widgets.player_forms import AddPlayerForm, EditOrRemoveForm
+from interface.textual.widgets.player_forms import AddPlayerForm, EditOrRemoveForm
 
 
 class PlayerScreen(Screen[bool]):

@@ -1,7 +1,7 @@
 from sqlite3 import Error
 
 from data.action_db_tournament import load_tournament
-from interface.tui_textual import TableTennisTournamentManager
+from interface.textual.tui_textual import TableTennisTournamentManager
 
 
 def main():
