@@ -8,6 +8,7 @@ from data.action_db_players import (
 from data.action_db_tournament import save_new_brackets
 from domain.bracket import Bracket
 from domain.enums import BracketType
+from domain.error import ExistingLicenceError
 from domain.player import Player
 
 
@@ -24,12 +25,13 @@ class Tournament:
     def brackets(self) -> list[Bracket]:
         return self.__brackets
 
-    def licence_exists(self, licence_number: str) -> bool:
+    def check_licence_exists(self, licence_number: str, ignore: str | None = None) -> bool:
         """Vérifie si la licence est déjà présente dans la liste des participants.
         PRE  :  La licence introduite doit être composé de 8 chiffres.
         POST :  Renvoie True si la licence est déjà présente, sinon False.
         """
-        return self.player_pointer(licence_number) is not None
+        if licence_number != ignore and self.player_pointer(licence_number) is not None:
+            raise ExistingLicenceError(licence_number)
 
     def player_pointer(self, licence_number: str) -> Player | None:
         """Returns the specified player

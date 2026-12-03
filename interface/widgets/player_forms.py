@@ -1,4 +1,3 @@
-from datetime import datetime
 from sqlite3 import Error
 
 from textual.app import ComposeResult
@@ -7,9 +6,8 @@ from textual.screen import Screen
 from textual.validation import ValidationResult, Validator
 from textual.widgets import Button, Checkbox, Footer, Header, Input, Label, Static
 
-from domain.enums import FederationRanking
+from domain.error import ExistingLicenceError, InvalidBirthdateError, InvalidLicenceFormatError, InvalidRankingError
 from domain.player import Player
-from domain.tournament import Tournament
 from interface.widgets.confirm_modal import ConfirmModal
 
 
@@ -22,34 +20,36 @@ class NotEmpty(Validator):
 
 
 class LicenceNumber(Validator):
-    def __init__(self, tournament: Tournament, current_licence: str = ""):
+    def __init__(self, tournament, current_licence: str | None = None):
         super().__init__()
-        self.__tournament = tournament
-        self.__current_licence = current_licence
+        self.tournament = tournament
+        self.current_licence = current_licence
 
     def validate(self, value: str) -> ValidationResult:
-        if len(value) != 8 or not value.isdigit():
-            return self.failure("La licence doit être composée de 8 chiffres.")
-        elif value != self.__current_licence and self.__tournament.licence_exists(value):
-            return self.failure(f"La licence {value} existe déjà dans la liste des participants.")
-        else:
-            return self.success()
+        try:
+            Player.check_licence_number(value)
+            self.tournament.check_licence_exists(value, ignore=self.current_licence)
+        except (ExistingLicenceError, InvalidLicenceFormatError) as error:
+            return self.failure(str(error))
+        return self.success()
 
 
 class DateFormat(Validator):
     def validate(self, value: str) -> ValidationResult:
         try:
-            datetime.strptime(value, "%d/%m/%Y")
-        except ValueError:
-            return self.failure("Format attendu : JJ/MM/AAAA.")
+            Player.check_birthdate_format(value)
+        except InvalidBirthdateError as error:
+            return self.failure(str(error))
         return self.success()
 
 
 class Ranking(Validator):
     def validate(self, value: str) -> ValidationResult:
-        if value in list(FederationRanking):
-            return self.success()
-        return self.failure("Classement invalide.")
+        try:
+            Player.check_federation_ranking(value)
+        except InvalidRankingError as error:
+            return self.failure(str(error))
+        return self.success()
 
 
 class AddPlayerForm(Screen[bool]):
@@ -61,9 +61,14 @@ class AddPlayerForm(Screen[bool]):
         self.__player = player
 
     def compose(self) -> ComposeResult:
-        current_licence = self.__player.licence_number if self.__player else ""
+        current_player = self.__player if self.__player else None
+
         self.__player_fields = [
-            ("licence_number", "Numéro de licence", [LicenceNumber(self.app.tournament, current_licence)]),
+            (
+                "licence_number",
+                "Numéro de licence",
+                [LicenceNumber(self.app.tournament, current_player.licence_number)],
+            ),
             ("firstname", "Prénom", [NotEmpty()]),
             ("lastname", "Nom", [NotEmpty()]),
             ("birthdate", "Date de naissance", [DateFormat()]),
@@ -96,8 +101,8 @@ class AddPlayerForm(Screen[bool]):
             if not self.validate_fields():
                 return
             fields = {field: self.get_widget_by_id(field, Input).value for field, _, _ in self.__player_fields}
-            fields["birthdate"] = datetime.strptime(fields["birthdate"], "%d/%m/%Y").date()
             try:
+                fields["birthdate"] = Player.check_birthdate_format(fields["birthdate"])
                 if self.__player is None:
                     second_bracket = self.get_widget_by_id("second_bracket", Checkbox).value
                     self.app.tournament.add_player_to_tournament(Player(**fields, second_bracket=second_bracket))
@@ -122,7 +127,7 @@ class AddPlayerForm(Screen[bool]):
             self.notify("Participant supprimé.")
             self.dismiss(True)
 
-    def on_input_blurred(self, event: Input.Blurred):
+    def on_input_blurred(self, event: Input.Blurred) -> None:
         self.validate_fields(event.input)
 
     def validate_fields(self, blurred: Input | None = None) -> bool:
