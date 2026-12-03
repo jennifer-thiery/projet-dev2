@@ -25,4 +25,5 @@ def menu(tournament: Tournament):
         ui.button("Gérer les participants", on_click=lambda: ui.navigate.to("/playerform"))
         ui.button("Afficher les poules", on_click=lambda: ui.navigate.to("/afficher_les_poules"))
 
-    ui.run()
+    # ui.run()
+    print("gui")
