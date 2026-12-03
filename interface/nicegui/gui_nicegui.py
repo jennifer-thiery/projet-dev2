@@ -1,9 +1,9 @@
 from nicegui import ui
 
 from domain.tournament import Tournament
-from interface.player.new_player import new_player_form
-from interface.player.player_forms import player_forms
-from interface.tournament.tournament import tournament_form
+from interface.nicegui.player.new_player import new_player_form
+from interface.nicegui.player.player_forms import player_forms
+from interface.nicegui.tournament.tournament import tournament_form
 
 
 def menu(tournament: Tournament):
