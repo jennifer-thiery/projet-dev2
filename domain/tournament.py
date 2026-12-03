@@ -28,7 +28,7 @@ class Tournament:
     def check_licence_exists(self, licence_number: str, ignore: str | None = None) -> bool:
         """Vérifie si la licence est déjà présente dans la liste des participants.
         PRE  :  La licence introduite doit être composé de 8 chiffres.
-        POST :  Renvoie True si la licence est déjà présente, sinon False.
+        POST :  Lève ExistingLicenceError si la licence est déjà présente, sauf si on choisie de l'ignorer (pour l'édition du joueur).
         """
         if licence_number != ignore and self.player_pointer(licence_number) is not None:
             raise ExistingLicenceError(licence_number)
