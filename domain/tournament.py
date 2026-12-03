@@ -8,12 +8,13 @@ from data.action_db_players import (
 from data.action_db_tournament import save_new_brackets
 from domain.bracket import Bracket
 from domain.enums import BracketType
+from domain.error import ExistingLicenceError
 from domain.player import Player
 
 
 class Tournament:
-    def __init__(self):
-        self.__all_players: list[Player] = []
+    def __init__(self, players: list[Player] = None):  # list[Player] for test if player exists
+        self.__all_players: list[Player] = list(players) if players else []
         self.__brackets = [Bracket(bracket_type) for bracket_type in BracketType]
 
     @property
@@ -24,16 +25,32 @@ class Tournament:
     def brackets(self) -> list[Bracket]:
         return self.__brackets
 
-    def licence_exists(self, licence_number: str) -> bool:
-        return self.player_pointer(licence_number) is not None
+    def check_licence_exists(self, licence_number: str, ignore: str | None = None) -> bool:
+        """Vérifie si la licence est déjà présente dans la liste des participants.
+        PRE  :  La licence introduite doit être composé de 8 chiffres.
+        POST :  Lève ExistingLicenceError si la licence est déjà présente, sauf si on choisie de l'ignorer (pour l'édition du joueur).
+        """
+        if licence_number != ignore and self.player_pointer(licence_number) is not None:
+            raise ExistingLicenceError(licence_number)
 
     def player_pointer(self, licence_number: str) -> Player | None:
+        """Returns the specified player
+        PRE : The licence_number of the player we want to fetch
+        POST : Returns the player with the specified licence number
+        """
         for player in self.__all_players:
             if player.licence_number == licence_number:
                 return player
         return None
 
     def add_player_to_tournament(self, new_player: Player) -> None:
+        """Ajoute un nouveau joueur à la liste des joueurs.
+        PRE  :  Le numéro de la licence (licence_number) doit être composé  de 8 chiffres.
+                Le numéro de la licence (licence_number) ne doit pas déjà présente dans la liste des participants.
+                Le classement fédéral (federation_ranking) doit être une valeur valide (RM-01).
+        POST :  Ajoute un nouveau participant dans la liste des joueurs (directement dans la db).
+                Ne revoie rien
+        """
         add_player_to_db(
             {
                 "licence_number": new_player.licence_number,
@@ -60,6 +77,12 @@ class Tournament:
         email: str,
         phone_number: str,
     ) -> None:
+        """Modifies the specified player
+        PRE : p_licence_number is the licence number of the player as it is in the player object at the moment of call
+              licence_number is the potentially new licence number (can be the same as p_licence_number)
+              and all the other parameters values can be the same as the value in player.
+        POST : Met à jour le joueur dans la base. Ne renvoie rien.
+        """
         update_player_in_db(
             p_licence_number,
             {
@@ -75,9 +98,18 @@ class Tournament:
         )
 
     def delete_player_from_tournament(self, licence_number: str) -> None:
+        """Supprime un joueur de la base.
+        PRE  : licence_number as its name implies is the licence number of the player to be deleted
+        POST : Le joueur est supprimé de la base. Ne renvoie rien.
+        """
         remove_player_from_db(licence_number)
 
     def add_players_to_brackets(self) -> None:
+        """Ajoute chaque joueur dans les tableaux où il est inscrit et les poules de chaque tableau sont créée.
+        PRE  : Aucune.
+        POST : Les participants on été ajouter à leur bracket. Ensuite chaque tableau crée ses poules.
+        """
+
         """Prépare le nouveau tirage, puis le sauvegarde avant de l'afficher."""
         brackets = [Bracket(bracket_type) for bracket_type in BracketType]
         for player in self.__all_players:

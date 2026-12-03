@@ -1,9 +1,27 @@
-from datetime import date
+from datetime import date, datetime
 
 from domain.enums import BracketType, FederationRanking
+from domain.error import InvalidBirthdateError, InvalidLicenceFormatError, InvalidRankingError
 
 
 class Player:
+    @staticmethod
+    def check_licence_number(licence_number: str) -> None:
+        if len(licence_number) != 8 or not licence_number.isdigit():
+            raise InvalidLicenceFormatError()
+
+    @staticmethod
+    def check_birthdate_format(value: str) -> date:
+        try:
+            return datetime.strptime(value, "%d/%m/%Y").date()
+        except ValueError:
+            raise InvalidBirthdateError()
+
+    @staticmethod
+    def check_federation_ranking(ranking: str) -> None:
+        if ranking not in list(FederationRanking):
+            raise InvalidRankingError()
+
     def __init__(
         self,
         licence_number: str,
@@ -16,6 +34,16 @@ class Player:
         phone_number: str,
         second_bracket: bool,
     ):
+        """Créer un nouveau joueur.
+        PRE  :  Tous les éléments sont remplis.
+        POST :  Un nouveau joueur est créé.
+                Lève InvalidLicenceFormatError si la licence (licence_number) n'est pas composé  de 8 chiffres.
+                Lève InvalidBirthdateError si la date de naissance n'est pas dans le bon format (JJ/MM/AAAA).
+                Lève InvalidRankingError si le classement fédéral (federation_ranking) n'est pas une valeur valide (RM-01).
+        """
+        self.check_licence_number(licence_number)
+        self.check_federation_ranking(federation_ranking)
+
         self.__licence_number = licence_number
         self.__firstname = firstname
         self.__lastname = lastname
