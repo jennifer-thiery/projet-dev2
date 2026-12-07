@@ -15,7 +15,7 @@ def menu(tournament: Tournament):
 
     @ui.page("/playerform/new")
     def new_player():
-        new_player_form()
+        new_player_form(tournament)
 
     @ui.page("/playerform/edit/{licence_number}")
     def edit_player(licence_number: str):

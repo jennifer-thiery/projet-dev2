@@ -64,6 +64,7 @@ class Tournament:
                 "second_bracket": new_player.second_bracket,
             }
         )
+        self.__all_players.append(new_player)
 
     def edit_player(
         self,
