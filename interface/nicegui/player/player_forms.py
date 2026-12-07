@@ -4,10 +4,12 @@ from nicegui import ui
 def on_row_click(e):
     _evt, row, index = e.args
     ui.notify(f"hehe {index}")
+    # print(e.args[1]["licence"])
+    ui.navigate.to(f"/playerform/edit/{e.args[1]['licence']}")
 
 
 def player_forms(tournament):
-    ui.button("Retour", on_click=lambda: ui.navigate.to("/"))
+    ui.button("Accueil", on_click=lambda: ui.navigate.to("/"))
     ui.label("Gérer les participants")
     ui.button("Ajouter un participant", on_click=lambda: ui.navigate.to("/playerform/new"))
 

@@ -1,6 +1,7 @@
 from nicegui import ui
 
 from domain.tournament import Tournament
+from interface.nicegui.player.edit_player_forms import edit_player_form
 from interface.nicegui.player.new_player import new_player_form
 from interface.nicegui.player.player_forms import player_forms
 from interface.nicegui.tournament.tournament import tournament_form
@@ -15,6 +16,10 @@ def menu(tournament: Tournament):
     @ui.page("/playerform/new")
     def new_player():
         new_player_form()
+
+    @ui.page("/playerform/edit/{licence_number}")
+    def edit_player(licence_number: str):
+        edit_player_form(licence_number)
 
     @ui.page("/afficher_les_poules")
     def afficher_les_poules():
