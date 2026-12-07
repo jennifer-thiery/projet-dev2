@@ -62,6 +62,12 @@ class MatchCard(Static, can_focus=True):
         self.action_open_score()
 
 
+class Spacer(Static):
+    def __init__(self, height: int) -> None:
+        super().__init__()
+        self.styles.height = height
+
+
 class FinalPhaseTree(ScrollableContainer):
     def __init__(self, bracket: Bracket):
         super().__init__()
@@ -73,16 +79,19 @@ class FinalPhaseTree(ScrollableContainer):
     def compose(self) -> ComposeResult:
         for i in range(self.__first_round.index, MatchType.FINAL.index + 1):
             match_type = MatchType.get_type_from_index(i)
-
+            space = (2 ** (i - self.__first_round.index) - 1) * 4
             with Vertical():
                 yield Static(match_type.value)
+                yield Spacer(space // 2)
                 matches = self.__bracket.get_all_matches_from_type(match_type)
                 if matches:
                     for match in matches:
                         first, second = match.players
                         first_score, second_score = match.scores
                         yield MatchCard(first, first_score, second, second_score, match, self.__bracket.type)
+                        yield Spacer(space)
                 else:
                     players = self.__bracket.get_preview_qualified(match_type)
                     for first, second in zip_longest(players[::2], players[1::2]):
                         yield MatchCard(first, None, second, None)
+                        yield Spacer(space)
