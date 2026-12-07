@@ -96,6 +96,17 @@ class Tournament:
                 "phone_number": phone_number,
             },
         )
+        for player in self.__all_players:  # player references the dict Player inside of all_players
+            if player.licence_number == p_licence_number:
+                player.licence_number = licence_number
+                player.firstname = firstname
+                player.lastname = lastname
+                player.birthdate = birthdate
+                player.club = club
+                player.federation_ranking = federation_ranking
+                player.email = email
+                player.phone_number = phone_number
+                break
 
     def delete_player_from_tournament(self, licence_number: str) -> None:
         """Supprime un joueur de la base.

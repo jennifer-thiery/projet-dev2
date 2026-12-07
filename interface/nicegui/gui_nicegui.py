@@ -19,7 +19,7 @@ def menu(tournament: Tournament):
 
     @ui.page("/playerform/edit/{licence_number}")
     def edit_player(licence_number: str):
-        edit_player_form(licence_number)
+        edit_player_form(licence_number, tournament)
 
     @ui.page("/afficher_les_poules")
     def afficher_les_poules():

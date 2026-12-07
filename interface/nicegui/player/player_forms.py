@@ -4,7 +4,6 @@ from nicegui import ui
 def on_row_click(e):
     _evt, row, index = e.args
     ui.notify(f"hehe {index}")
-    # print(e.args[1]["licence"])
     ui.navigate.to(f"/playerform/edit/{e.args[1]['licence']}")
 
 
