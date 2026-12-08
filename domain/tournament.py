@@ -14,8 +14,13 @@ from domain.player import Player
 
 class Tournament:
     def __init__(self, players: list[Player] = None):  # list[Player] for test if player exists
+        self.__name: str = "Open de la Saint-Nicolas"
         self.__all_players: list[Player] = list(players) if players else []
         self.__brackets = [Bracket(bracket_type) for bracket_type in BracketType]
+
+    @property
+    def name(self) -> str:
+        return self.__name
 
     @property
     def all_players(self) -> list[Player]:

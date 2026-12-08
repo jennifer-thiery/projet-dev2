@@ -23,6 +23,7 @@ def run(tournament: Tournament):
 
         # Sidebar
         with ui.left_drawer(value=True).classes("nav-sidebar"):
+            ui.label(tournament.name)
 
             for bracket in tournament.brackets:
                 path = f"/{bracket.type.name.lower()}"
