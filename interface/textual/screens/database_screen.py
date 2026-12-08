@@ -10,6 +10,7 @@ from textual.widgets import Button, Footer, Header, Static
 
 from data.action_db_players import import_players_to_db
 from data.database import reset_database
+from data.match_export import export_tournament_results
 from domain.enums import FederationRanking
 from interface.textual.widgets.confirm_modal import ConfirmModal
 
@@ -54,6 +55,7 @@ class DatabaseScreen(Screen[bool]):
         yield VerticalScroll(
             Button("Afficher la sauvegarde du tournoi", id="snapshot"),
             Button("Importer les joueurs depuis all_players.json", id="import"),
+            Button("Exporter les résultats du tournoi", id="export"),
             Button("Réinitialiser la base de données", id="reset"),
             Static("", id="snapshot-content", markup=False),
         )
@@ -90,6 +92,13 @@ class DatabaseScreen(Screen[bool]):
                 self.app.push_screen(
                     ConfirmModal("Effacer tous les joueurs et la sauvegarde du tournoi ?"), self.reset_confirmed
                 )
+            case "export":
+                try:
+                    export_tournament_results()
+                except (OSError, TypeError, ValueError, Error) as error:
+                    self.notify(f"Export impossible ({error}).", severity="error")
+                    return
+                self.notify("Résultats du tournoi exportés.")
 
     def reset_confirmed(self, confirmed: bool | None) -> None:
         if confirmed:
