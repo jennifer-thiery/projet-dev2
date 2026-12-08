@@ -15,11 +15,11 @@ class Bracket:
         self.__current_state = phase
 
     @property
-    def type(self):
+    def type(self) -> BracketType:
         return self.__type
 
     @property
-    def players(self):
+    def players(self) -> list[Player]:
         return self.__players
 
     @property
@@ -27,14 +27,14 @@ class Bracket:
         return self.__pools
 
     @property
-    def matches(self):
+    def matches(self) -> list[Match]:
         return self.__matches
 
     @property
-    def current_state(self):
+    def current_state(self) -> MatchType:
         return self.__current_state
 
-    def is_player_in(self, licence_number):
+    def is_player_in(self, licence_number) -> int:
         for i, player in enumerate(self.players):
             if player.licence_number == licence_number:
                 return i
@@ -102,9 +102,6 @@ class Bracket:
             while len(temp_list) > 0:
                 self.__pools[0].add_player(temp_list.pop(0))
 
-        self.create_matches_of_pools()
-
-    def create_matches_of_pools(self) -> None:
         for pool in self.__pools:
             pool.create_matches()
 
