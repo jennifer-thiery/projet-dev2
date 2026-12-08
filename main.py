@@ -32,7 +32,7 @@ def main():
 
         TournamentTUI(tournament=tournament).run()
     elif args.interface == "gui":
-        from interface.nicegui.gui_nicegui import menu as TournamentGUI
+        from interface.nicegui.gui_nicegui import run as TournamentGUI
 
         TournamentGUI(tournament=tournament)
 
