@@ -6,12 +6,6 @@ from domain.tournament import Tournament
 from interface.nicegui.pages.bracket_page import bracket_page
 from interface.nicegui.pages.home_page import home_page
 
-# from interface.nicegui.player.edit_player_forms import edit_player_form
-# from interface.nicegui.player.new_player import new_player_form
-# from interface.nicegui.player.player_forms import player_forms
-# from interface.nicegui.tournament.tournament import tournament_form
-
-
 app.add_static_files("/static", Path(__file__).parent / "static")
 ui.add_head_html('<link rel="stylesheet" href="/static/style/main.css">', shared=True)
 
@@ -23,13 +17,20 @@ def run(tournament: Tournament):
 
         # Sidebar
         with ui.left_drawer(value=True).classes("nav-sidebar"):
-            ui.label(tournament.name)
+            with ui.column().classes("h-full w-full gap-0"):
+                ui.label(tournament.name).classes("text-lg font-bold text-center")
 
-            for bracket in tournament.brackets:
-                path = f"/{bracket.type.name.lower()}"
-                links[path] = ui.link(str(bracket.type.value), path).classes("nav-link")
+                ui.separator().classes("nav-separator")
 
-            links["/"] = ui.link("Accueil", "/").classes("nav-link")
+                with ui.column().classes("w-full gap-4"):
+                    for bracket in tournament.brackets:
+                        path = f"/{bracket.type.name.lower()}"
+                        links[path] = ui.link(str(bracket.type.value), path).classes("nav-link")
+
+                ui.space()
+                ui.separator().classes("nav-separator")
+
+                links["/"] = ui.link("Accueil", "/").classes("nav-link")
 
         def change_page(active_path, page, *args):
             for key, link in links.items():

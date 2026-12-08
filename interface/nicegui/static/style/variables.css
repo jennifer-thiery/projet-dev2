@@ -1,17 +1,23 @@
 :root {
+    --font-main: "Noto Sans Japanese", sans-serif;
+    --text-sm: 0.875rem;
+    --text-md: 1rem;
+    --text-lg: 1.25rem;
+    --text-xl: 1.75rem;
+
     --color-primary: #0066cc;
     --color-primary-hover: #005cba;
     --color-secondary: #c82333;
 
     --color-background: #05080d;
-    --color-surface: #0f2239;
+    --color-surface: #0d1f34;
 
     /* Text colors */
     --color-foreground: #ffffff;
     --color-muted-foreground: #9aacc9;
 
-    --color-border: #1e3a5f;
-    --color-muted-border: #364861;
+    --color-border: #162f4f;
+    --color-muted-border: #313f54;
 
     --color-success: #22c55e;
     --color-warning: #f59e0b;
