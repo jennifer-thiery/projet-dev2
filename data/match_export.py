@@ -39,6 +39,7 @@ def export_tournament_results():
         writer.writerows(rows)
 
 
+# liste tous les matchs du tournoi et renvoie une liste de lignes pour le fichier csv
 def all_matches_as_csv_rows(tournament):
     rows = []
     for bracket in tournament.brackets:
@@ -51,7 +52,7 @@ def all_matches_as_csv_rows(tournament):
     return rows
 
 
-# fonction qui renvoi ce qu'il faut mettre dans le fichier pour qu'il ai un format csv correct pour les resultats du tournoi
+# fonction qui renvoi ce qu'il faut mettre dans le fichier pour qu'il ai un format csv correct pour le resultats d'un match
 def match_result_as_csv_row(bracket, match):
     row = [
         bracket.type.value,
@@ -62,6 +63,7 @@ def match_result_as_csv_row(bracket, match):
     ]
     for set_score in match.sets:
         row.extend(set_score)
-    for _ in range(5 - len(match.sets)):
+    # Ajoute des colonnes vides
+    for i in range(5 - len(match.sets)):
         row.extend(["", ""])
     return row
