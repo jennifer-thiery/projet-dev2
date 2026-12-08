@@ -12,7 +12,7 @@ ui.add_head_html('<link rel="stylesheet" href="/static/style/main.css">', shared
 
 def run(tournament: Tournament):
     @ui.page("/{_:path}")
-    def app():
+    def interface():
         links = {}
 
         # Sidebar
@@ -40,12 +40,15 @@ def run(tournament: Tournament):
                     link.classes(remove="active-nav-link")
             page(*args)
 
-        routes = {"/": lambda: change_page("/", home_page)}
+        routes = {"/": lambda: change_page("/", home_page, tournament)}
         for bracket in tournament.brackets:
             path = f"/{bracket.type.name.lower()}"
             routes[path] = lambda p=path, b=bracket: change_page(p, bracket_page, b)
 
-        with ui.column().classes("w-full min-h-screen bg-[var(--color-surface)]"):
-            ui.sub_pages(routes)
+        for path in ["/players", "/brackets", "/tournament"]:
+            routes[path] = lambda p=path: change_page("/", home_page, tournament, p)
 
-    ui.run(root=app, dark=True)
+        with ui.column().classes("w-full min-h-screen bg-[var(--color-surface)]"):
+            ui.sub_pages(routes).classes("w-full")
+
+    ui.run(dark=True)

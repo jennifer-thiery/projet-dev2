@@ -35,3 +35,24 @@ body {
 .nav-sidebar .nav-link.active-nav-link {
     background-color: var(--color-primary);
 }
+
+/* NAV TABS */
+.nav-tabs {
+    width: 100%;
+    gap: var(--space-lg);
+    padding: var(--space-md) var(--space-md) calc(var(--space-md) - 2px);
+    background: var(--color-background);
+}
+
+.nav-tabs .nav-tab {
+    padding-bottom: var(--space-xs);
+    border-bottom: 2px solid transparent;
+    font-size: var(--text-sm);
+    color: #ffffff;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-tabs .nav-tab.active-nav-tab {
+    border-bottom-color: var(--color-primary);
+}
