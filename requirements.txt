@@ -1,2 +1,3 @@
-ruff==0.17.3        # Pour le formattage du code python
-textual==8.2.8
+ruff==0.17.3        # Formattage du code python
+textual==8.2.8      # TUI
+nicegui==4.1.0      # GUI
