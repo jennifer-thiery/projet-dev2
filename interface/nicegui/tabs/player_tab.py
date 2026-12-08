@@ -4,4 +4,5 @@ from domain.tournament import Tournament
 
 
 def player_tab(tournament: Tournament):
-    ui.label("Participants")
+    with ui.column().classes("tab-content"):
+        ui.label("Participants")

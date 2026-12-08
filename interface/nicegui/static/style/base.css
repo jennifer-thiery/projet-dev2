@@ -44,6 +44,11 @@ body {
     background: var(--color-background);
 }
 
+.nav-tabs .q-tabs__content {
+    justify-content: flex-start;
+    gap: var(--space-lg);
+}
+
 .nav-tabs .nav-tab {
     padding-bottom: var(--space-xs);
     border-bottom: 2px solid transparent;
@@ -53,6 +58,40 @@ body {
     text-decoration: none;
 }
 
-.nav-tabs .nav-tab.active-nav-tab {
+.nav-tabs .q-tab.nav-tab {
+    min-height: 0;
+    padding: 0 0 var(--space-xs);
+    text-transform: none;
+    opacity: 1;
+}
+
+.nav-tabs .q-tab__content {
+    min-width: 0;
+    padding: 0;
+}
+
+.nav-tabs .q-tab__label {
+    font: inherit;
+}
+
+.nav-tabs .q-tab__indicator,
+.nav-tabs .q-ripple,
+.nav-tabs .q-focus-helper,
+.nav-tabs .q-tabs__arrow {
+    display: none;
+}
+
+.nav-tabs .nav-tab.active-nav-tab,
+.nav-tabs .nav-tab.q-tab--active {
     border-bottom-color: var(--color-primary);
+}
+
+/* TAB CONTENT */
+.nav-tab-panels {
+    background: transparent;
+}
+
+.nav-tab-panels .q-tab-panel,
+.tab-content {
+    padding: var(--space-lg);
 }

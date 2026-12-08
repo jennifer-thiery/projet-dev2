@@ -1,7 +1,7 @@
 from nicegui import ui
 
 from domain.tournament import Tournament
-from interface.nicegui.tabs.bracket_tab import bracket_tab
+from interface.nicegui.tabs.brackets_tab import brackets_tab
 from interface.nicegui.tabs.player_tab import player_tab
 from interface.nicegui.tabs.tournament_tab import tournament_tab
 
@@ -9,7 +9,7 @@ from interface.nicegui.tabs.tournament_tab import tournament_tab
 def home_page(tournament: Tournament, active_tab: str | None = None):
     tabs = {
         "/players": ("Liste des participants", player_tab),
-        "/brackets": ("Tableaux", bracket_tab),
+        "/brackets": ("Tableaux", brackets_tab),
         "/tournament": ("Tournoi", tournament_tab),
     }
 
@@ -21,7 +21,7 @@ def home_page(tournament: Tournament, active_tab: str | None = None):
 
         with ui.column().classes("w-full"):
             if active_tab is None:
-                ui.label("Accueil")
+                ui.label("Accueil").classes("tab-content")
             else:
                 _, page = tabs[active_tab]
                 page(tournament)
