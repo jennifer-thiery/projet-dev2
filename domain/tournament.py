@@ -120,6 +120,9 @@ class Tournament:
         POST : Le joueur est supprimé de la base. Ne renvoie rien.
         """
         remove_player_from_db(licence_number)
+        for player in self.__all_players:
+            if player.licence_number == licence_number:
+                self.__all_players.remove(player)
 
     def add_players_to_brackets(self) -> None:
         """Ajoute chaque joueur dans les tableaux où il est inscrit et les poules de chaque tableau sont créée.

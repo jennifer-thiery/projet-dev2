@@ -5,12 +5,22 @@ from nicegui import app, ui
 from domain.tournament import Tournament
 from interface.nicegui.pages.bracket_page import bracket_page
 from interface.nicegui.pages.home_page import home_page
+from interface.nicegui.player.edit_player_forms import edit_player_form
+from interface.nicegui.player.new_player import new_player_form
 
 app.add_static_files("/static", Path(__file__).parent / "static")
 ui.add_head_html('<link rel="stylesheet" href="/static/style/main.css">', shared=True)
 
 
 def run(tournament: Tournament):
+    @ui.page("/players/edit/{licence_number}")
+    def edit_player(licence_number):
+        edit_player_form(licence_number, tournament)
+
+    @ui.page("/players/new")
+    def new_player():
+        new_player_form(tournament)
+
     @ui.page("/{_:path}")
     def interface():
         links = {}

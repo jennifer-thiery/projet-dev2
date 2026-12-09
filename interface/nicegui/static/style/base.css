@@ -1,9 +1,13 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+@layer base {
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
 }
-
+.nicegui-content {
+    padding: 0;
+}
 html,
 body {
     font-family: var(--font-main);
