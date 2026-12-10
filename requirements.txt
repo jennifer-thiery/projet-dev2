@@ -1,3 +1,4 @@
 ruff==0.17.3        # Formattage du code python
 textual==8.2.8      # TUI
 nicegui==4.1.0      # GUI
+pywebview==6.2.1    # Page
