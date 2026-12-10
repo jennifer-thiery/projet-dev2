@@ -3,9 +3,7 @@ from datetime import date
 from nicegui import ui
 
 from domain.enums import FederationRanking
-from domain.error import ExistingLicenceError, InvalidLicenceFormatError
 from domain.player import Player
-from domain.tournament import Tournament
 
 
 def validate_empty_input(value) -> str | None:
