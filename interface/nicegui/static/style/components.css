@@ -1,0 +1,13 @@
+.player-input .q-field__control {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-md);
+    padding: 0 var(--space-md);
+}
+
+.player-input .q-field__native {
+    color: var(--color-foreground);
+}
+
+.player-input .q-field__label {
+    color: var(--color-muted-foreground);
+}

@@ -14,8 +14,13 @@ from domain.player import Player
 
 class Tournament:
     def __init__(self, players: list[Player] = None):  # list[Player] for test if player exists
+        self.__name: str = "Open de la Saint-Nicolas"
         self.__all_players: list[Player] = list(players) if players else []
         self.__brackets = [Bracket(bracket_type) for bracket_type in BracketType]
+
+    @property
+    def name(self) -> str:
+        return self.__name
 
     @property
     def all_players(self) -> list[Player]:
@@ -64,6 +69,7 @@ class Tournament:
                 "second_bracket": new_player.second_bracket,
             }
         )
+        self.__all_players.append(new_player)
 
     def edit_player(
         self,
@@ -96,6 +102,17 @@ class Tournament:
                 "phone_number": phone_number,
             },
         )
+        for player in self.__all_players:  # player references the dict Player inside of all_players
+            if player.licence_number == p_licence_number:
+                player.licence_number = licence_number
+                player.firstname = firstname
+                player.lastname = lastname
+                player.birthdate = birthdate
+                player.club = club
+                player.federation_ranking = federation_ranking
+                player.email = email
+                player.phone_number = phone_number
+                break
 
     def delete_player_from_tournament(self, licence_number: str) -> None:
         """Supprime un joueur de la base.
@@ -103,6 +120,9 @@ class Tournament:
         POST : Le joueur est supprimé de la base. Ne renvoie rien.
         """
         remove_player_from_db(licence_number)
+        for player in self.__all_players:
+            if player.licence_number == licence_number:
+                self.__all_players.remove(player)
 
     def add_players_to_brackets(self) -> None:
         """Ajoute chaque joueur dans les tableaux où il est inscrit et les poules de chaque tableau sont créée.

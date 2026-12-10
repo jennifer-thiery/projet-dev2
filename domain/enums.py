@@ -25,7 +25,7 @@ class MatchType(StrEnum):
         return int(list(MatchType).index(self))
 
     @staticmethod
-    def get_type_from_index(index):
+    def get_type_from_index(index) -> "MatchType":
         return list(MatchType)[index]
 
 
