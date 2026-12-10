@@ -5,7 +5,6 @@ from textual.widgets import Footer, Header, TabbedContent, TabPane
 
 from data.action_db_tournament import load_tournament
 from domain.tournament import Tournament
-from interface.textual.screens.database_screen import DatabaseScreen
 from interface.textual.screens.player_screens import PlayerScreen
 from interface.textual.tabs.all_match_tab import AllMatchTab
 from interface.textual.tabs.bracket_tab import BracketTab
@@ -37,8 +36,6 @@ class TableTennisTournamentManager(App):
 
         if isinstance(self.screen, PlayerScreen):
             self.screen.update_players()
-        elif isinstance(self.screen, DatabaseScreen):
-            self.screen.show_snapshot()
 
     def compose(self) -> ComposeResult:
         yield Header()
