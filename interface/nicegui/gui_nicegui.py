@@ -26,7 +26,7 @@ def run(tournament: Tournament):
         links = {}
 
         # Sidebar
-        with ui.left_drawer(value=True).classes("nav-sidebar"):
+        with ui.left_drawer(value=True).classes("nav-sidebar").props("breakpoint=0"):
             with ui.column().classes("h-full w-full gap-0"):
                 ui.label(tournament.name).classes("text-lg font-bold text-center")
 
@@ -61,4 +61,4 @@ def run(tournament: Tournament):
         with ui.column().classes("w-full min-h-screen bg-[var(--color-surface)]"):
             ui.sub_pages(routes).classes("w-full")
 
-    ui.run(dark=True)
+    ui.run(dark=True, native=True, title="Tournament Manager")
