@@ -82,9 +82,12 @@ def edit_player_form(licence_number, tournament):
                     .props("outlined stack-label dark")
                     .classes(INPUT_CLASSES) as birthdate_input
                 ):
-                    with ui.menu().props("no-parent-event") as menu:
+                    with ui.menu().props("no-parent-event").classes("p-0") as menu:
                         with (
-                            ui.date().props("dark color=primary").bind_value(birthdate_input, forward=lambda v: v or "")
+                            ui.date()
+                            .props("dark color=primary")
+                            .classes("w-[400px] min-w-[300px]")
+                            .bind_value(birthdate_input, forward=lambda v: v or "")
                         ):
                             with ui.row().classes("justify-end"):
                                 ui.button("Close", on_click=menu.close).props("flat color=primary")
