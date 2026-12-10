@@ -59,3 +59,24 @@ MatchCard:focus {
 .score {
     width: auto;
 }
+
+/***** Liste of brackets *****/
+BracketsScreen,
+BracketsScreen ListItem,
+BracketsScreen ListView {
+    background: transparent;
+}
+
+BracketsScreen Horizontal,
+BracketsScreen Vertical,
+BracketsScreen ListView {
+    height: auto;
+}
+
+BracketsScreen .titre {
+    text-style: bold;
+}
+
+BracketsScreen ListView:focus {
+    background-tint: transparent;
+}
