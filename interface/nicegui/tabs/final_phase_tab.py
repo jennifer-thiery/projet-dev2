@@ -4,5 +4,4 @@ from domain.bracket import Bracket
 
 
 def final_phase_tab(bracket: Bracket):
-    ui.label(bracket.type)
-    ui.label("Phase finale")
+    ui.label(f"Tableau des {bracket.type} : Phase finale").classes("tab-title")

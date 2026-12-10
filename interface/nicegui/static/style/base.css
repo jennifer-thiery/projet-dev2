@@ -121,7 +121,11 @@ body .q-btn.secondary-btn {
 body .q-btn.secondary-btn:hover {
     border: none;
     border-radius: var(--radius-md);
-    background-color: color-mix(in srgb, var(--color-foreground), transparent 98%);
+    background-color: color-mix(
+        in srgb,
+        var(--color-foreground),
+        transparent 98%
+    );
 }
 
 /* INPUTS */
@@ -157,4 +161,10 @@ body .q-btn-toggle .q-btn {
 body .q-btn-toggle .q-btn.bg-primary {
     background-color: var(--color-primary);
     color: var(--color-foreground);
+}
+
+.tab-title {
+    font-size: var(--text-2xl) !important;
+    font-weight: bold !important;
+    margin-bottom: var(--space-lg) !important;
 }

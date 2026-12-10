@@ -2,9 +2,11 @@ from pathlib import Path
 
 from nicegui import app, ui
 
+from domain.enums import BracketType
 from domain.tournament import Tournament
 from interface.nicegui.pages.bracket_page import bracket_page
 from interface.nicegui.pages.home_page import home_page
+from interface.nicegui.pages.pool_details import pool_details_page
 from interface.nicegui.player.edit_player_forms import edit_player_form
 from interface.nicegui.player.new_player import new_player_form
 
@@ -20,6 +22,11 @@ def run(tournament: Tournament):
     @ui.page("/players/new")
     def new_player():
         new_player_form(tournament)
+
+    @ui.page("/pool/{bracket_type}-{pool_id}")
+    def pool_details(bracket_type, pool_id):
+        bracket = tournament.brackets[BracketType.index_from_name(bracket_type.upper())]
+        pool_details_page(bracket.pools[(int(pool_id) - 1)], bracket.type)
 
     @ui.page("/{_:path}")
     def interface():
@@ -61,4 +68,4 @@ def run(tournament: Tournament):
         with ui.column().classes("w-full min-h-screen bg-[var(--color-surface)]"):
             ui.sub_pages(routes).classes("w-full")
 
-    ui.run(dark=True, native=True, title="Tournament Manager")
+    ui.run(dark=True, native=True, reload=True, title="Tournament Manager")

@@ -11,6 +11,11 @@ class BracketType(StrEnum):
     def bracket_index(self) -> int:
         return int(list(BracketType).index(self))
 
+    @staticmethod
+    def index_from_name(name: str) -> int:
+        names = [type.name.lower() for type in BracketType]
+        return names.index(name.lower())
+
 
 class MatchType(StrEnum):
     POOL = "Poule"
