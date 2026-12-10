@@ -2,6 +2,8 @@ from datetime import date
 
 from nicegui import ui
 
+from domain.enums import FederationRanking
+
 INPUT_CLASSES = "w-full player-input"
 
 
@@ -51,9 +53,6 @@ def edit_player_form(licence_number, tournament):
                 with ui.column().classes("gap-0.5"):
                     ui.label("Modifier un joueur").classes("text-xl font-semibold text-slate-100")
                     ui.label(f"Licence actuelle : {licence_number}").classes("text-xs text-slate-400")
-                ui.button("Retour", icon="arrow_back", on_click=ui.navigate.back).props("flat color=grey-4").classes(
-                    "rounded-md"
-                )
 
             with ui.grid().classes("w-full grid-cols-1 md:grid-cols-2 gap-4"):
                 licence_input = (
@@ -100,8 +99,8 @@ def edit_player_form(licence_number, tournament):
                     .classes(INPUT_CLASSES)
                 )
 
-                ranking_input = (
-                    ui.input("Ranking de la fédération", value=player.federation_ranking, validation=validate_input)
+                ranking_select = (
+                    ui.select(list(FederationRanking), value=player.federation_ranking)
                     .props("outlined stack-label dark")
                     .classes(INPUT_CLASSES)
                 )
@@ -131,7 +130,6 @@ def edit_player_form(licence_number, tournament):
                     lastname_input,
                     birthdate_input,
                     club_input,
-                    ranking_input,
                     email_input,
                     phone_input,
                 ]
@@ -154,7 +152,7 @@ def edit_player_form(licence_number, tournament):
                     lastname_input.value,
                     birthdate_obj,
                     club_input.value,
-                    ranking_input.value,
+                    ranking_select.value,
                     email_input.value,
                     phone_input.value,
                 )
@@ -166,7 +164,9 @@ def edit_player_form(licence_number, tournament):
                 ).classes("rounded-md")
 
                 with ui.row().classes("gap-3"):
-                    ui.button("Annuler", on_click=ui.navigate.back).props("flat color=grey-5").classes("rounded-md")
+                    ui.button("Annuler", on_click=lambda: ui.navigate.to("/players")).props(
+                        "flat color=grey-5"
+                    ).classes("rounded-md")
                     ui.button("Sauvegarder et quitter", icon="save", on_click=lambda: save_and_quit()).props(
                         "unelevated color=primary"
                     ).classes("rounded-md")

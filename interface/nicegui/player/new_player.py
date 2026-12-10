@@ -2,6 +2,7 @@ from datetime import date
 
 from nicegui import ui
 
+from domain.enums import FederationRanking
 from domain.error import ExistingLicenceError, InvalidLicenceFormatError
 from domain.player import Player
 from domain.tournament import Tournament
@@ -10,15 +11,6 @@ from domain.tournament import Tournament
 def validate_empty_input(value) -> str | None:
     if not value.strip():
         return "Ce champ est obligatoire."
-    return None
-
-
-def validate_licence_number(value: str, tournament: Tournament) -> str | None:
-    try:
-        Player.check_licence_number(value)
-        tournament.check_licence_exists(value)
-    except (ExistingLicenceError, InvalidLicenceFormatError) as error:
-        return str(error)
     return None
 
 
@@ -35,14 +27,15 @@ def new_player_form(tournament):
                     ui.label("Ajouter un participant au tournoi").classes(
                         "text-sm text-[var(--color-muted-foreground)]"
                     )
-                ui.button("Retour", icon="arrow_back", color=None, on_click=lambda: ui.navigate.to("/players")).classes(
-                    "secondary-btn"
-                )
 
             with ui.grid().classes("w-full grid-cols-1 md:grid-cols-2 gap-4"):
                 licence_input = ui.input(
                     "Licence Number",
-                    validation={lambda v: validate_licence_number(v, tournament)},
+                    validation={
+                        "Invalide": lambda value: (
+                            len(value) == 8 and value.isdigit() and tournament.player_pointer(value) is None
+                        )
+                    },
                 ).props("outlined stack-label dark")
 
                 firstname_input = ui.input("Prénom", validation=validate_empty_input).props("outlined stack-label dark")
@@ -65,9 +58,7 @@ def new_player_form(tournament):
 
                 club_input = ui.input("Club", validation=validate_empty_input).props("outlined stack-label dark")
 
-                ranking_input = ui.input("Ranking de la fédération", validation=validate_empty_input).props(
-                    "outlined stack-label dark"
-                )
+                ranking_select = ui.select(list(FederationRanking)).props("outlined stack-label dark")
 
                 email_input = ui.input("Email", validation=validate_empty_input).props("outlined stack-label dark")
 
@@ -91,7 +82,6 @@ def new_player_form(tournament):
                     firstname_input,
                     lastname_input,
                     club_input,
-                    ranking_input,
                     email_input,
                     phone_input,
                 ]
@@ -99,18 +89,27 @@ def new_player_form(tournament):
                 if not all(field.validate() for field in inputs):
                     ui.notify("Je vous arrête tout de suite, les champs ne peuvent pas être vide")
                     return
+                birthdate_str = str(birthdate_input.value or "").strip()
+
+                try:
+                    birthdate_obj = date.fromisoformat(birthdate_str)
+                except ValueError:
+                    ui.notify("Format de date invalide (attendu : AAAA-MM-JJ)")
+                    return
+
                 new_player = Player(
                     licence_input.value,
                     firstname_input.value,
                     lastname_input.value,
-                    date.fromisoformat(birthdate_input.value),
+                    birthdate_obj,
                     club_input.value,
-                    ranking_input.value,
+                    ranking_select.value,
                     email_input.value,
                     phone_input.value,
                     second_bracket.value == "oui",
                 )
                 tournament.add_player_to_tournament(new_player)
+                ui.navigate.to("/players")
 
             with ui.row().classes("w-full justify-end gap-3 border-t border-slate-800 pt-4"):
                 ui.button("Annuler", color=None, on_click=lambda: ui.navigate.to("/players")).classes("secondary-btn")
