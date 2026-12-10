@@ -83,7 +83,7 @@ def new_player_form(tournament):
                 if not licence_input.validate():
                     ui.notify("Je vous arrête tout de suite, ce n'est pas un format de licence valable")
                     return
-                if tournament.check_licence_exists(licence_input.value):
+                if tournament.player_pointer(licence_input.value) is not None:
                     ui.notify("Je vous arrête tout de suite, cette licence existe déjà pour un autre joueur")
                     return
                 inputs = [
