@@ -1,7 +1,6 @@
 from nicegui import ui
 
 from domain.bracket import Bracket
-from interface.nicegui.pages.pool_details import pool_details_page
 
 
 def on_pool_click(pool, bracket):
@@ -10,9 +9,26 @@ def on_pool_click(pool, bracket):
 
 def pools_tab(bracket: Bracket):
     ui.label(f"Tableau des {bracket.type} : Poules").classes("tab-title")
-    with ui.row():
+
+    with ui.grid(columns=5).classes("w-full gap-8 justify-center"):
         for pool in bracket.pools:
-            with ui.card().on("click", lambda e, pool=pool, bracket=bracket: on_pool_click(pool, bracket)):
-                ui.label(f"Poules {pool.id}")
-                for player in pool.players:
-                    ui.label(f"{player.firstname} {player.lastname} ({player.licence_number})")
+            card = (
+                ui.card()
+                .props("flat")
+                .classes(
+                    "w-full p-0 gap-0 items-stretch border border-[var(--color-border)] rounded-[var(--radius-md)] bg-[var(--color-surface)] overflow-hidden cursor-pointer"
+                )
+            )
+            card.on("click", lambda pool=pool, bracket=bracket: on_pool_click(pool, bracket))
+
+            with card:
+                ui.label(f"Poule {pool.id}").classes(
+                    "w-full py-[var(--space-md)] border-b border-[var(--color-border)] bg-[var(--color-background)] text-base text-[var(--color-foreground)] font-semibold text-center"
+                )
+
+                for index, player in enumerate(pool.players):
+                    if index > 0:
+                        ui.separator().classes("w-3/4 self-center bg-[var(--color-border)]")
+                    ui.label(f"{player.firstname} {player.lastname}").classes(
+                        "w-full p-[var(--space-md)] text-sm text-[var(--color-foreground)] font-semibold text-center"
+                    )
