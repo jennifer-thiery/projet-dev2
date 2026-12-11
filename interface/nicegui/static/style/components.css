@@ -109,3 +109,35 @@ body .q-btn-toggle .q-btn.bg-primary {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
 }
+
+/* Score modal */
+.score-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 48px 48px 48px 48px 48px;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.score-grid-th {
+    font-size: var(--text-sm);
+    color: var(--color-muted-foreground);
+    font-weight: 600;
+}
+
+.score-input {
+    height: 42px;
+    background-color: var(--color-background-lighter);
+    border-radius: var(--radius-md);
+}
+
+.score-input .q-field__native {
+    padding: 0;
+    color: var(--color-foreground);
+    font-weight: 700;
+    text-align: center;
+}
+
+.score-input:focus-within {
+    border-color: var(--color-primary);
+}
