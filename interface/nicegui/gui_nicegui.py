@@ -4,11 +4,11 @@ from nicegui import app, ui
 
 from domain.enums import BracketType
 from domain.tournament import Tournament
+from interface.nicegui.components.add_player_form import add_player_form
+from interface.nicegui.components.edit_player_form import edit_player_form
 from interface.nicegui.pages.bracket_page import bracket_page
 from interface.nicegui.pages.home_page import home_page
 from interface.nicegui.pages.pool_details import pool_details_page
-from interface.nicegui.player.edit_player_forms import edit_player_form
-from interface.nicegui.player.new_player import new_player_form
 
 app.add_static_files("/static", Path(__file__).parent / "static")
 ui.add_head_html('<link rel="stylesheet" href="/static/style/main.css">', shared=True)
@@ -21,7 +21,7 @@ def run(tournament: Tournament):
 
     @ui.page("/players/new")
     def new_player():
-        new_player_form(tournament)
+        add_player_form(tournament)
 
     @ui.page("/pool/{bracket_type}-{pool_id}")
     def pool_details(bracket_type, pool_id):

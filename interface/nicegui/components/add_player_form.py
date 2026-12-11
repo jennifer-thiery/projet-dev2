@@ -12,7 +12,7 @@ def validate_empty_input(value) -> str | None:
     return None
 
 
-def new_player_form(tournament):
+def add_player_form(tournament):
     with ui.column().classes(
         "w-full min-h-screen items-center justify-center p-[var(--space-lg)] bg-[var(--color-background)]"
     ):
