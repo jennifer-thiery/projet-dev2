@@ -7,10 +7,9 @@
     --text-2xl: 2rem;
 
     --color-primary: #0066cc;
-    --color-primary-hover: #005cba;
-    --color-secondary: #c82333;
 
     --color-background: #05080d;
+    --color-background-lighter: #091421;
     --color-surface: #0d1f34;
 
     /* Text colors */
@@ -19,10 +18,6 @@
 
     --color-border: #162f4f;
     --color-muted-border: #313f54;
-
-    --color-success: #22c55e;
-    --color-warning: #f59e0b;
-    --color-error: #c82333;
 
     --space-xs: 4px;
     --space-sm: 8px;
