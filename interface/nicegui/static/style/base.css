@@ -117,7 +117,7 @@ body {
     padding: 10px;
     border-radius: 15px;
 }
-.match-card:hover{
+.clickable:hover{
     cursor: pointer;
 }
 .spacer{

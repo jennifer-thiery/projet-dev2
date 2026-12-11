@@ -19,13 +19,16 @@ def final_phase_tree(bracket):
         scores_2: int | None,
         match: Match | None = None,
     ):
-        with ui.column().classes("match-card").on("click", lambda: score_dialog(match, bracket.type, refresh)):
+        card = ui.column()
+        with card.classes("match-card"):
             with ui.row():
                 ui.label(f"{player_1.firstname} {player_1.lastname}" if player_1 is not None else "À déterminer")
                 ui.label(f"{scores_1 if scores_1 is not None else 0}")
             with ui.row():
                 ui.label(f"{player_2.firstname} {player_2.lastname}" if player_2 is not None else "À déterminer")
                 ui.label(f"{scores_2 if scores_2 is not None else 0}")
+        if player_1 is not None and player_2 is not None:
+            card.classes("clickable").on("click", lambda: score_dialog(match, bracket.type, refresh))
 
     def refresh():
         bracket.create_matches_from_qualified()
@@ -38,8 +41,8 @@ def final_phase_tree(bracket):
                     ui.label(match_type.value)
                     spacer(space // 2)
                     matches = bracket.get_all_matches_from_type(match_type)
-                    gap_match = (2 ** (MatchType.FINAL.index - i) - len(matches)) * 2
                     if matches:
+                        gap_match = (2 ** (MatchType.FINAL.index - i) - len(matches)) * 2
                         for idx, match in enumerate(matches):
                             if i == first_round.index and idx == len(matches) / 2:
                                 spacer(gap_match)
@@ -49,7 +52,11 @@ def final_phase_tree(bracket):
                             spacer(space)
                     else:
                         players = bracket.get_preview_qualified(match_type)
-                        for first, second in zip_longest(players[::2], players[1::2]):
+                        pseudo_matches = list(zip_longest(players[::2], players[1::2]))
+                        gap_match = (2 ** (MatchType.FINAL.index - i) - len(pseudo_matches)) * 2
+                        for idx, (first, second) in enumerate(pseudo_matches):
+                            if i == first_round.index and idx == len(pseudo_matches) / 2:
+                                spacer(gap_match)
                             match_card(first, None, second, None)
                             spacer(space)
 

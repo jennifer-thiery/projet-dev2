@@ -84,8 +84,8 @@ class FinalPhaseTree(ScrollableContainer):
                 yield Static(match_type.value)
                 yield Spacer(space // 2)
                 matches = self.__bracket.get_all_matches_from_type(match_type)
-                gap_match = (2 ** (MatchType.FINAL.index - i) - len(matches)) * 4
                 if matches:
+                    gap_match = (2 ** (MatchType.FINAL.index - i) - len(matches)) * 4
                     for idx, match in enumerate(matches):
                         if i == self.__first_round.index and idx == len(matches) / 2:
                             yield Spacer(gap_match)
@@ -96,6 +96,10 @@ class FinalPhaseTree(ScrollableContainer):
 
                 else:
                     players = self.__bracket.get_preview_qualified(match_type)
-                    for first, second in zip_longest(players[::2], players[1::2]):
+                    pseudo_matches = list(zip_longest(players[::2], players[1::2]))
+                    gap_match = (2 ** (MatchType.FINAL.index - i) - len(pseudo_matches)) * 4
+                    for idx, (first, second) in enumerate(pseudo_matches):
+                        if i == self.__first_round.index and idx == len(pseudo_matches) / 2:
+                            yield Spacer(gap_match)
                         yield MatchCard(first, None, second, None)
                         yield Spacer(space)
