@@ -109,3 +109,24 @@ body {
     font-weight: bold !important;
     margin-bottom: var(--space-lg) !important;
 }
+
+/* MATCH CARD */
+.match-card{
+    font-size: var(--space-md);
+    border: blueviolet solid 2px;
+    padding: 10px;
+    border-radius: 15px;
+}
+.match-card:hover{
+    cursor: pointer;
+}
+.spacer{
+    padding: 0;
+    padding-top: 12px;
+    border: 0;
+    font-size: var(--space-md);
+    color: var(--color-surface);
+}
+.spacer:hover{
+    cursor: default;
+}
