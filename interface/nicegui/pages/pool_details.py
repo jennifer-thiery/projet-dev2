@@ -1,6 +1,6 @@
 from nicegui import ui
 
-from interface.nicegui.components.score_modal import score_modal
+from interface.nicegui.components.score_dialog import score_dialog
 
 
 def pool_details_page(pool, bracket_type):
@@ -41,7 +41,7 @@ def pool_details_page(pool, bracket_type):
         match_id = e.args[1]["id"]
         for match in pool.matches:
             if match.id == match_id:
-                score_modal(match, bracket_type, refresh_tables, match.is_played())
+                score_dialog(match, bracket_type, refresh_tables)
 
     with ui.column().classes("min-h-screen w-full maw-w-6xl p-[var(--space-lg)] bg-[var(--color-background)]"):
         with ui.row().classes("w-full items-center justify-between gap-4 flex-wrap"):

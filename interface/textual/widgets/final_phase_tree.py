@@ -16,6 +16,10 @@ class MatchCard(Static, can_focus=True):
 
     def __init__(
         self,
+        player_1: Player | None,
+        sets_1: int | None,
+        player_2: Player | None,
+        sets_2: int | None,
         match: Match | None = None,
         bracket_type: BracketType | None = None,
     ) -> None:

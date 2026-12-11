@@ -5,7 +5,7 @@ from nicegui import ui
 from domain.enums import MatchType
 from domain.match import Match
 from domain.player import Player
-from interface.nicegui.components.score_modal import score_modal
+from interface.nicegui.components.score_dialog import score_dialog
 
 
 def final_phase_tree(bracket):
@@ -19,11 +19,7 @@ def final_phase_tree(bracket):
         scores_2: int | None,
         match: Match | None = None,
     ):
-        with (
-            ui.column()
-            .classes("match-card")
-            .on("click", lambda: score_modal(match, bracket.type, refresh, match.is_played()))
-        ):
+        with ui.column().classes("match-card").on("click", lambda: score_dialog(match, bracket.type, refresh)):
             with ui.row():
                 ui.label(f"{player_1.firstname} {player_1.lastname}" if player_1 is not None else "À déterminer")
                 ui.label(f"{scores_1 if scores_1 is not None else 0}")
@@ -32,6 +28,7 @@ def final_phase_tree(bracket):
                 ui.label(f"{scores_2 if scores_2 is not None else 0}")
 
     def refresh():
+        bracket.create_matches_from_qualified()
         tree.clear()
         with tree:
             for i in range(first_round.index, MatchType.FINAL.index + 1):
@@ -48,7 +45,7 @@ def final_phase_tree(bracket):
                                 spacer(gap_match)
                             first, second = match.players
                             first_score, second_score = match.scores
-                            match_card(first, first_score, second, second_score, bracket.type)
+                            match_card(first, first_score, second, second_score, match)
                             spacer(space)
                     else:
                         players = bracket.get_preview_qualified(match_type)

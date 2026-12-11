@@ -119,6 +119,8 @@ class Bracket:
         for i in range(0, len(players), 2):
             matches.append(Match(f"{phase.name.lower()}-match-{i // 2 + 1}", players[i : i + 2], phase))
         save_final_phase(self, phase, matches)
+        self.__matches += matches
+        self.__current_state = phase
         return True
 
     def get_all_qualified(self, preview_pool_qualified: bool = False) -> list[Player | None]:

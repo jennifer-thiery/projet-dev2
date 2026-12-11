@@ -5,7 +5,10 @@ from nicegui import ui
 from data.action_db_tournament import save_match_result
 
 
-def score_modal(match, bracket_type, on_save, is_played: bool):
+def score_dialog(match, bracket_type, on_save):
+    if match is None:
+        return
+    is_played = match.is_played()
     played_sets = match.sets or []
 
     with ui.dialog().classes("modal-container") as dialog:
@@ -76,9 +79,8 @@ def score_modal(match, bracket_type, on_save, is_played: bool):
                 except (Error, OverflowError) as save_error:
                     error.text = f"Sauvegarde impossible ({save_error})."
                     return
-
-                on_save()
                 dialog.close()
+                on_save()
 
             with ui.row().classes("w-full gap-2 justify-between mt-2"):
                 error = ui.label().classes("text-[length:var(--text-sm)] text-[color:var(--color-error)]")
