@@ -1,4 +1,3 @@
-from copy import copy
 from sqlite3 import Error
 
 from nicegui import ui
@@ -6,10 +5,12 @@ from nicegui import ui
 from data.action_db_tournament import save_match_result
 
 
-def score_modal(match, bracket_type, on_save):
+def score_modal(match, bracket_type, on_save, is_played: bool):
+    played_sets = match.sets or []
+
     with ui.dialog().classes("modal-container") as dialog:
         with ui.column().classes("w-full gap-6"):
-            ui.label("Saisie du score").classes("text-[length:var(--text-lg)] font-bold")
+            ui.label("Score du match").classes("text-[length:var(--text-lg)] font-bold")
 
             with ui.column().classes("w-full gap-2"):
                 # Grid header
@@ -21,22 +22,32 @@ def score_modal(match, bracket_type, on_save):
                 # Grid row player 1
                 with ui.element("div").classes("score-grid"):
                     ui.label(f"{match.players[0].firstname} {match.players[0].lastname}")
-                    p1_sets = [
-                        ui.input()
-                        .props('borderless dense maxlength=2 input-class="text-center"')
-                        .classes("score-input")
-                        for _ in range(5)
-                    ]
+                    p1_sets = []
+                    for i in range(5):
+                        val = str(played_sets[i][0]) if i < len(played_sets) else ""
+                        inp = (
+                            ui.input(value=val)
+                            .props('borderless dense maxlength=2 input-class="text-center"')
+                            .classes("score-input")
+                        )
+                        if is_played:
+                            inp.props("readonly")
+                        p1_sets.append(inp)
 
                 # Grid row player 2
                 with ui.element("div").classes("score-grid"):
                     ui.label(f"{match.players[1].firstname} {match.players[1].lastname}")
-                    p2_sets = [
-                        ui.input()
-                        .props('borderless dense maxlength=2 input-class="text-center"')
-                        .classes("score-input")
-                        for _ in range(5)
-                    ]
+                    p2_sets = []
+                    for i in range(5):
+                        val = str(played_sets[i][1]) if i < len(played_sets) else ""
+                        inp = (
+                            ui.input(value=val)
+                            .props('borderless dense maxlength=2 input-class="text-center"')
+                            .classes("score-input")
+                        )
+                        if is_played:
+                            inp.props("readonly")
+                        p2_sets.append(inp)
 
             def save():
                 error.text = ""
@@ -72,11 +83,12 @@ def score_modal(match, bracket_type, on_save):
             with ui.row().classes("w-full gap-2 justify-between mt-2"):
                 error = ui.label().classes("text-[length:var(--text-sm)] text-[color:var(--color-error)]")
                 with ui.row().classes("gap-2"):
-                    ui.button("Annuler", on_click=dialog.close).props("unelevated no-caps color=none").classes(
-                        "secondary-btn"
-                    )
-                    ui.button("Enregistrer", on_click=save).props("unelevated no-caps color=none").classes(
-                        "primary-btn"
-                    )
+                    ui.button("Fermer" if is_played else "Annuler", on_click=dialog.close).props(
+                        "unelevated no-caps color=none"
+                    ).classes("secondary-btn")
+                    if not is_played:
+                        ui.button("Enregistrer", on_click=save).props("unelevated no-caps color=none").classes(
+                            "primary-btn"
+                        )
 
     dialog.open()
