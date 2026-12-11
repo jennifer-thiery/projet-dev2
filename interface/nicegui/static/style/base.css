@@ -5,9 +5,11 @@
         box-sizing: border-box;
     }
 }
+
 .nicegui-content {
     padding: 0;
 }
+
 html,
 body {
     font-family: var(--font-main);
@@ -97,10 +99,11 @@ body {
 
 .nav-tab-panels .q-tab-panel,
 .tab-content {
+    width: 100%;
     padding: var(--space-lg);
 }
 
-/* Titles */
+/* TITLES */
 .tab-title {
     font-size: var(--text-2xl) !important;
     font-weight: bold !important;

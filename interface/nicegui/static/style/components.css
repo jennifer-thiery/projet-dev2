@@ -56,3 +56,40 @@ body .q-btn-toggle .q-btn.bg-primary {
     background-color: var(--color-primary);
     color: var(--color-foreground);
 }
+
+/* PLAYERS TABLE */
+.table-container {
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+}
+
+.players-table {
+    width: 100%;
+    table-layout: fixed;
+    background-color: var(--color-surface) !important;
+    color: var(--color-foreground) !important;
+    font-size: var(--text-sm);
+}
+
+.players-table th {
+    background-color: var(--color-background);
+    color: var(--color-muted-foreground);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: var(--text-sm);
+    letter-spacing: 0.04em;
+    padding: 12px var(--space-sm);
+    white-space: normal;
+    border: 1px solid var(--color-border) !important;
+}
+
+.players-table td {
+    padding: var(--space-sm);
+    border-color: var(--color-border) !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
