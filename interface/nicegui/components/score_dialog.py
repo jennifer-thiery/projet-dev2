@@ -13,7 +13,7 @@ def score_dialog(match, bracket_type, on_save):
 
     with ui.dialog().classes("modal-container") as dialog:
         with ui.column().classes("w-full gap-6"):
-            ui.label("Score du match").classes("text-[length:var(--text-lg)] font-bold")
+            ui.label("Score du match").classes("text-lg font-bold")
 
             with ui.column().classes("w-full gap-2"):
                 # Grid header
@@ -83,7 +83,7 @@ def score_dialog(match, bracket_type, on_save):
                 on_save()
 
             with ui.row().classes("w-full gap-2 justify-between mt-2"):
-                error = ui.label().classes("text-[length:var(--text-sm)] text-[color:var(--color-error)]")
+                error = ui.label().classes("text-sm text-red")
                 with ui.row().classes("gap-2"):
                     ui.button("Fermer" if is_played else "Annuler", on_click=dialog.close).props(
                         "unelevated no-caps color=none"

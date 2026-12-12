@@ -110,26 +110,21 @@ body {
     margin-bottom: var(--space-lg) !important;
 }
 
-/* MATCH CARD */
-.tree-container {
-    height: 800px;
+/* SCROLLBAR */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
 }
-.match-card {
-    font-size: var(--space-md);
-    border: blueviolet solid 2px;
-    padding: 10px;
-    border-radius: 15px;
+
+::-webkit-scrollbar-track {
+    background: var(--color-surface);
 }
-.clickable:hover {
-    cursor: pointer;
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--color-border);
+    border-radius: var(--radius-full);
 }
-.spacer {
-    padding: 0;
-    padding-top: 12px;
-    border: 0;
-    font-size: var(--space-md);
-    color: var(--color-surface);
-}
-.spacer:hover {
-    cursor: default;
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-primary);
 }

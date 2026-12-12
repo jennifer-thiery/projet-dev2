@@ -1,6 +1,7 @@
 from nicegui import ui
 
 from domain.bracket import Bracket
+from domain.enums import MatchType
 from interface.nicegui.tabs.final_phase_tab import final_phase_tab
 from interface.nicegui.tabs.pools_tab import pools_tab
 
@@ -11,7 +12,9 @@ def bracket_page(bracket: Bracket):
             pools = ui.tab("Poules").classes("nav-tab")
             final_phase = ui.tab("Phase finale").classes("nav-tab")
 
-        with ui.tab_panels(tabs, value=pools, animated=False).classes("nav-tab-panels w-full"):
+        tab_value = pools if bracket.current_state == MatchType.POOL else final_phase
+
+        with ui.tab_panels(tabs, value=tab_value, animated=False).classes("nav-tab-panels w-full"):
             with ui.tab_panel(pools):
                 pools_tab(bracket)
             with ui.tab_panel(final_phase):

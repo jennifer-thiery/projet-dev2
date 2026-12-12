@@ -71,7 +71,7 @@ def pool_details_page(pool, bracket_type):
                         row_key="ranking",
                     )
                     .props("flat dark hide-bottom")
-                    .classes("table")
+                    .classes("table [&_tbody_tr:nth-child(-n+2)_td]:font-bold")
                 )
 
         with ui.column().classes("w-full gap-3"):
