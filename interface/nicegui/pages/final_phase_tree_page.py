@@ -9,17 +9,21 @@ from interface.nicegui.components.score_dialog import score_dialog
 
 
 def final_phase_tree(bracket):
-    tree = ui.row()
+    with ui.scroll_area().classes("tree-container"):
+        tree = ui.row().classes("min-w-max")
     first_round = (bracket.matches[0].type if bracket.matches else bracket.first_final_round()) or MatchType.FINAL
 
     def match_card(
         player_1: Player | None,
-        scores_1: int | None,
         player_2: Player | None,
-        scores_2: int | None,
         match: Match | None = None,
     ):
+        scores_1, scores_2 = (None, None)
         card = ui.column()
+        if match is not None:
+            card.classes("clickable").on("click", lambda: score_dialog(match, bracket.type, refresh))
+            scores_1, scores_2 = match.scores
+
         with card.classes("match-card"):
             with ui.row():
                 ui.label(f"{player_1.firstname} {player_1.lastname}" if player_1 is not None else "À déterminer")
@@ -27,8 +31,6 @@ def final_phase_tree(bracket):
             with ui.row():
                 ui.label(f"{player_2.firstname} {player_2.lastname}" if player_2 is not None else "À déterminer")
                 ui.label(f"{scores_2 if scores_2 is not None else 0}")
-        if player_1 is not None and player_2 is not None:
-            card.classes("clickable").on("click", lambda: score_dialog(match, bracket.type, refresh))
 
     def refresh():
         bracket.create_matches_from_qualified()
@@ -37,28 +39,55 @@ def final_phase_tree(bracket):
             for i in range(first_round.index, MatchType.FINAL.index + 1):
                 match_type = MatchType.get_type_from_index(i)
                 space = (2 ** (i - first_round.index) - 1) * 2
-                with ui.grid():
+                if i == MatchType.FINAL.index:
+                    space = (2 ** (i - 1 - first_round.index) - 1) * 2
+                with ui.column():
                     ui.label(match_type.value)
                     spacer(space // 2)
                     matches = bracket.get_all_matches_from_type(match_type)
                     if matches:
-                        gap_match = (2 ** (MatchType.FINAL.index - i) - len(matches)) * 2
-                        for idx, match in enumerate(matches):
-                            if i == first_round.index and idx == len(matches) / 2:
-                                spacer(gap_match)
+                        half = len(matches) // 2
+                        if half == 0:
+                            half = 1
+                        for idx, match in enumerate(matches[:half]):
                             first, second = match.players
-                            first_score, second_score = match.scores
-                            match_card(first, first_score, second, second_score, match)
-                            spacer(space)
+                            match_card(first, second, match)
+                            if idx != half - 1:
+                                spacer(space)
                     else:
                         players = bracket.get_preview_qualified(match_type)
                         pseudo_matches = list(zip_longest(players[::2], players[1::2]))
-                        gap_match = (2 ** (MatchType.FINAL.index - i) - len(pseudo_matches)) * 2
-                        for idx, (first, second) in enumerate(pseudo_matches):
-                            if i == first_round.index and idx == len(pseudo_matches) / 2:
-                                spacer(gap_match)
-                            match_card(first, None, second, None)
-                            spacer(space)
+                        half = len(pseudo_matches) // 2
+                        if half == 0:
+                            half = 1
+                        for idx, (first, second) in enumerate(pseudo_matches[:half]):
+                            match_card(first, second)
+                            if idx != half - 1:
+                                spacer(space)
+
+            for i in range(MatchType.FINAL.index - 1, first_round.index - 1, -1):
+                match_type = MatchType.get_type_from_index(i)
+                space = (2 ** (i - first_round.index) - 1) * 2
+                with ui.column():
+                    ui.label(match_type.value)
+                    spacer(space // 2)
+                    matches = bracket.get_all_matches_from_type(match_type)
+
+                    if matches:
+                        half = len(matches) // 2
+                        for idx, match in enumerate(matches[half:]):
+                            first, second = match.players
+                            match_card(first, second, match)
+                            if idx != half - 1:
+                                spacer(space)
+                    else:
+                        players = bracket.get_preview_qualified(match_type)
+                        pseudo_matches = list(zip_longest(players[::2], players[1::2]))
+                        half = len(pseudo_matches) // 2
+                        for idx, (first, second) in enumerate(pseudo_matches[half:]):
+                            match_card(first, second)
+                            if idx != half - 1:
+                                spacer(space)
 
     refresh()
 

@@ -111,22 +111,25 @@ body {
 }
 
 /* MATCH CARD */
-.match-card{
+.tree-container {
+    height: 800px;
+}
+.match-card {
     font-size: var(--space-md);
     border: blueviolet solid 2px;
     padding: 10px;
     border-radius: 15px;
 }
-.clickable:hover{
+.clickable:hover {
     cursor: pointer;
 }
-.spacer{
+.spacer {
     padding: 0;
     padding-top: 12px;
     border: 0;
     font-size: var(--space-md);
     color: var(--color-surface);
 }
-.spacer:hover{
+.spacer:hover {
     cursor: default;
 }
