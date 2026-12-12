@@ -19,3 +19,13 @@ class InvalidBirthdateError(Exception):
 class InvalidRankingError(Exception):
     def __str__(self):
         return "Classement invalide."
+
+
+class InvalidEmailError(Exception):
+    def __str__(self):
+        return "Email invalide."
+
+
+class InvalidPhoneNumberError(Exception):
+    def __str__(self):
+        return "Numéro de téléphone invalide."

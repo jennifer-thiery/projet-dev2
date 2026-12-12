@@ -1,7 +1,14 @@
+import re
 from datetime import date, datetime
 
 from domain.enums import BracketType, FederationRanking
-from domain.error import InvalidBirthdateError, InvalidLicenceFormatError, InvalidRankingError
+from domain.error import (
+    InvalidBirthdateError,
+    InvalidEmailError,
+    InvalidLicenceFormatError,
+    InvalidPhoneNumberError,
+    InvalidRankingError,
+)
 
 
 class Player:
@@ -21,6 +28,18 @@ class Player:
     def check_federation_ranking(ranking: str) -> None:
         if ranking not in list(FederationRanking):
             raise InvalidRankingError()
+
+    @staticmethod
+    def check_email(email: str) -> None:
+        regex = r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+        if not re.fullmatch(regex, email):
+            raise InvalidEmailError()
+
+    @staticmethod
+    def check_phone_number(number: str) -> None:
+        regex = r"^(\+32|0)[ ]?[49]([.\s-]?\d{2}){3,4}$"
+        if not re.match(regex, number):
+            raise InvalidPhoneNumberError()
 
     def __init__(
         self,

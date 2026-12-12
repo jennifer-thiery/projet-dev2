@@ -42,6 +42,10 @@ body .q-field.q-field--focused .q-field__control {
     border-color: var(--color-primary);
 }
 
+body .q-field input::placeholder {
+    color: var(--color-muted-foreground);
+}
+
 /* TOGGLES */
 body .q-btn-toggle {
     display: flex;
@@ -58,9 +62,12 @@ body .q-btn-toggle .q-btn {
     box-shadow: none;
 }
 
+body .q-btn-toggle {
+    --q-primary: var(--color-primary);
+}
+
 body .q-btn-toggle .q-btn.bg-primary {
-    background-color: var(--color-primary);
-    color: var(--color-foreground);
+    color: var(--color-foreground) !important;
 }
 
 /* TABLES */
@@ -85,7 +92,7 @@ body .q-btn-toggle .q-btn.bg-primary {
     color: var(--color-muted-foreground);
     font-weight: 600;
     text-transform: uppercase;
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
     letter-spacing: 0.04em;
     padding: 12px var(--space-sm);
     white-space: normal;
