@@ -1,7 +1,7 @@
 from nicegui import ui
 
 from domain.tournament import Tournament
-from demo.import_players import read_players
+from demo.import_players import import_player
 
 def demo_tab(tournament: Tournament):
     with ui.column().classes("tab-content"):
