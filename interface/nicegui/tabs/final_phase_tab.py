@@ -52,10 +52,9 @@ def final_phase_tab(bracket: Bracket) -> None:
             reverse_counting = False
             while not reverse_counting or compteur >= first_round.index:
                 match_type = MatchType.get_type_from_index(compteur)
-                space = (2 ** (compteur - first_round.index) - 1) * 2
-                if compteur == MatchType.FINAL.index:
+                space = ((2 ** (compteur - first_round.index)) - 1) * 2
+                if compteur == MatchType.FINAL.index and MatchType.FINAL.index != first_round.index:
                     space = (2 ** (compteur - 1 - first_round.index) - 1) * 2
-
                 with ui.column().classes("w-40 shrink-0 items-center"):
                     ui.label(match_type.value)
                     spacer(space // 2)
@@ -88,9 +87,11 @@ def final_phase_tab(bracket: Bracket) -> None:
                 if reverse_counting:
                     compteur -= 1
                 else:
-                    compteur += 1
                     if compteur == MatchType.FINAL.index:
                         reverse_counting = True
+                        compteur -= 1
+                    else:
+                        compteur += 1
 
     refresh()
 
