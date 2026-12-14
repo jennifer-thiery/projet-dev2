@@ -33,7 +33,7 @@ def result_random(match: Match) -> None:
         no_winner = not (play1 == 3 or play2 == 3)
     match.record_result(sets)
     if not match.is_played():
-        raise ValueError("Nique ta mère ")
+        raise ValueError
 
 
 def generate_scores_pools(tournament: Tournament) -> None:

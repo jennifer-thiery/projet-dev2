@@ -2,8 +2,8 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from domain.enums import FederationRanking
 from data.action_db_players import import_players_to_db
+from domain.enums import FederationRanking
 
 PLAYERS_FILE = Path(__file__).parent / "all_players.json"
 
@@ -35,6 +35,7 @@ def read_players():
             raise ValueError(f"Joueur {number} invalide.")
         datetime.strptime(player["birthdate"], "%Y-%m-%d")
     return players
+
 
 def import_player() -> list:
     players = import_players_to_db(read_players())
