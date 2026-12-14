@@ -62,7 +62,7 @@ def run(tournament: Tournament):
             path = f"/{bracket.type.name.lower()}"
             routes[path] = lambda p=path, b=bracket: change_page(p, bracket_page, b)
 
-        for path in ["/players", "/brackets", "/tournament"]:
+        for path in ["/players", "/brackets", "/tournament", "/demo"]:
             routes[path] = lambda p=path: change_page("/", home_page, tournament, p)
 
         with ui.column().classes("w-full min-h-screen bg-[var(--color-surface)]"):
