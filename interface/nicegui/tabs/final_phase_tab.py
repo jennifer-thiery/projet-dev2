@@ -64,7 +64,7 @@ def final_phase_tab(bracket: Bracket) -> None:
                         half = len(matches) // 2
                         if half == 0:
                             half = 1
-                        if reverse_counting:
+                        elif reverse_counting:
                             matches = matches[half:]
                         else:
                             matches = matches[:half]

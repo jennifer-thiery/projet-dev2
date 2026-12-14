@@ -5,7 +5,7 @@ from textual.containers import VerticalScroll
 from textual.screen import Screen
 from textual.widgets import Button, Footer, Header
 
-from demo.generate_scores import generate_scores_pools
+from demo.generate_scores import generate_scores_bracket, generate_scores_pools
 from demo.import_players import import_player
 
 
@@ -41,4 +41,10 @@ class DemoScreen(Screen):
                     self.notify("Génération des résultats terminée.")
                 self.app.reload_tournament()
             case "generate-scores-final":
-                self.notify("")
+                try:
+                    generate_scores_bracket(self.app.tournament)
+                except (Error, ValueError) as error:
+                    self.notify(f"Génération interrompue ({error}).", severity="error")
+                else:
+                    self.notify("Génération des résultats terminée.")
+                self.app.reload_tournament()
