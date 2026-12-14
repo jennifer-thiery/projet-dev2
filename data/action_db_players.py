@@ -52,7 +52,8 @@ def update_player_in_db(old_licence: str, player) -> None:
         row = db.execute(
             """UPDATE players SET licence_number = :licence_number, firstname = :firstname,
                lastname = :lastname, birthdate = :birthdate, club = :club,
-               federation_ranking = :federation_ranking, email = :email, phone_number = :phone_number
+               federation_ranking = :federation_ranking, email = :email, phone_number = :phone_number,
+               second_bracket = :second_bracket
                WHERE licence_number = :old_licence""",
             {**player, "old_licence": old_licence},
         )

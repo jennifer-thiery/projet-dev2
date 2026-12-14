@@ -82,6 +82,7 @@ class Tournament:
         federation_ranking: str,
         email: str,
         phone_number: str,
+        second_bracket: bool,
     ) -> None:
         """Modifies the specified player
         PRE : p_licence_number is the licence number of the player as it is in the player object at the moment of call
@@ -100,6 +101,7 @@ class Tournament:
                 "federation_ranking": federation_ranking,
                 "email": email,
                 "phone_number": phone_number,
+                "second_bracket": second_bracket,
             },
         )
         for player in self.__all_players:  # player references the dict Player inside of all_players
@@ -112,6 +114,7 @@ class Tournament:
                 player.federation_ranking = federation_ranking
                 player.email = email
                 player.phone_number = phone_number
+                player.second_bracket
                 break
 
     def delete_player_from_tournament(self, licence_number: str) -> None:

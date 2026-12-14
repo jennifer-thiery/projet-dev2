@@ -175,6 +175,7 @@ def edit_player_form(licence_number, tournament):
                     ranking_select.value,
                     email_input.value,
                     phone_input.value,
+                    second_bracket.value == "oui",
                 )
                 ui.navigate.to("/players")
 
