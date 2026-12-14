@@ -1,4 +1,3 @@
-from copy import copy
 from random import randint
 
 from data.action_db_tournament import save_match_result
@@ -41,9 +40,8 @@ def generate_scores_pools(tournament: Tournament) -> None:
         for pool in bracket.pools:
             for match in pool.matches:
                 if not match.is_played():
-                    result = copy(match)
-                    result_random(result)
-                    save_match_result(bracket.type, result)
+                    result_random(match)
+                    save_match_result(bracket.type, match)
 
 
 def generate_scores_bracket(tournament: Tournament, final: bool = False) -> None:
