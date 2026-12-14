@@ -9,11 +9,11 @@ from domain.player import Player
 from interface.nicegui.components.score_dialog import score_dialog
 
 
-def final_phase_tab(bracket: Bracket):
+def final_phase_tab(bracket: Bracket) -> None:
     ui.label(f"Tableau des {bracket.type} : Phase finale").classes("tab-title")
 
     with ui.element("div").classes("w-full overflow-x-auto"):
-        tree = ui.row().classes("w-max min-w-full justify-between gap-2")
+        tree = ui.row().classes("w-max min-w-full jusify-between gap-2")
 
     first_round = (bracket.matches[0].type if bracket.matches else bracket.first_final_round()) or MatchType.FINAL
 
@@ -21,7 +21,7 @@ def final_phase_tab(bracket: Bracket):
         player_1: Player | None,
         player_2: Player | None,
         match: Match | None = None,
-    ):
+    ) -> None:
         scores_1, scores_2 = (None, None)
         winner = None
         card = ui.column().classes("gap-2")
@@ -31,7 +31,7 @@ def final_phase_tab(bracket: Bracket):
             scores_1, scores_2 = match.scores
             winner = match.winner
 
-        def player_row(player, score):
+        def player_row(player: Player, score: int) -> None:
             is_winner = winner is not None and player == winner
             font_weight = "font-bold" if is_winner else "font-normal"
             with ui.row().classes(f"w-full items-center justify-between {font_weight}"):
@@ -44,7 +44,7 @@ def final_phase_tab(bracket: Bracket):
             player_row(player_1, scores_1)
             player_row(player_2, scores_2)
 
-    def refresh():
+    def refresh() -> None:
         bracket.create_matches_from_qualified()
         tree.clear()
         with tree:
@@ -95,6 +95,6 @@ def final_phase_tab(bracket: Bracket):
     refresh()
 
 
-def spacer(size=1):
+def spacer(size: int = 1) -> None:
     for _ in range(size):
         ui.separator().classes("h-6 bg-transparent")
