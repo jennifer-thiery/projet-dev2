@@ -4,7 +4,7 @@ from domain.tournament import Tournament
 from interface.nicegui.tabs.brackets_tab import brackets_tab
 from interface.nicegui.tabs.player_tab import player_tab
 from interface.nicegui.tabs.tournament_tab import tournament_tab
-from demo.demo_tab import demo_tab 
+from interface.nicegui.tabs.demo_tab import demo_tab 
 
 def home_page(tournament: Tournament, active_tab: str | None = None):
     tabs = {
