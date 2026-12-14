@@ -5,9 +5,8 @@ from textual.containers import VerticalScroll
 from textual.screen import Screen
 from textual.widgets import Button, Footer, Header
 
-from data.action_db_players import import_players_to_db
 from demo.generate_scores import generate_scores_pools
-from demo.import_players import read_players
+from demo.import_players import import_player
 
 
 class DemoScreen(Screen):
@@ -27,7 +26,7 @@ class DemoScreen(Screen):
         match event.button.id:
             case "import-players":
                 try:
-                    players = import_players_to_db(read_players())
+                    players = import_player()
                 except (OSError, TypeError, ValueError, Error) as error:
                     self.notify(f"Import impossible ({error}).", severity="error")
                     return
