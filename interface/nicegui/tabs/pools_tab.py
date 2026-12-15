@@ -4,7 +4,7 @@ from domain.bracket import Bracket
 
 
 def on_pool_click(pool, bracket):
-    ui.navigate.to(f"/pool/{bracket.type.name.lower()}-{pool.id}")
+    ui.navigate.to(f"/{bracket.type.name.lower()}/pool-{pool.id}")
 
 
 def pools_tab(bracket: Bracket):

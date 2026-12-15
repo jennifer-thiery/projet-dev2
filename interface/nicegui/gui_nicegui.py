@@ -23,7 +23,7 @@ def run(tournament: Tournament):
     def new_player():
         add_player_form(tournament)
 
-    @ui.page("/pool/{bracket_type}-{pool_id}")
+    @ui.page("/{bracket_type}/pool-{pool_id}")
     def pool_details(bracket_type, pool_id):
         bracket = tournament.brackets[BracketType.index_from_name(bracket_type.upper())]
         pool_details_page(bracket.pools[(int(pool_id) - 1)], bracket.type)
@@ -68,4 +68,4 @@ def run(tournament: Tournament):
         with ui.column().classes("w-full min-h-screen bg-[var(--color-surface)]"):
             ui.sub_pages(routes).classes("w-full")
 
-    ui.run(dark=True, native=True, reload=True, title="Tournament Manager")
+    ui.run(dark=True, native=True, reload=True, title=tournament.name)

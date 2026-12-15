@@ -38,11 +38,9 @@ def player_tab(tournament: Tournament) -> None:
     with ui.column().classes("tab-content"):
         with ui.row().classes("w-full flex flex-wrap items-center justify-between gap-4"):
             ui.label("Liste des participants").classes("tab-title")
-            ui.button(
-                "Nouveau joueur",
-                icon="person_add",
-                on_click=lambda: ui.navigate.to("/players/new"),
-            ).props("unelevated no-caps color=none").classes("primary-btn")
+            with ui.link("", "/players/new").classes("primary-btn"):
+                ui.icon("person_add")
+                ui.label("Ajouter un joueur")
 
         with ui.element("div").classes("table-container w-full"):
             ui.table(columns=columns, rows=rows, row_key="licence").props(

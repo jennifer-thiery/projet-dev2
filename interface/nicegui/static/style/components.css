@@ -5,24 +5,36 @@
 }
 
 /* BUTTONS */
-body .q-btn {
+body .q-btn,
+body a.primary-btn,
+body a.secondary-btn {
     padding: var(--space-sm) var(--space-md);
     box-shadow: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    cursor: pointer;
 }
 
-body .q-btn.primary-btn {
+body .q-btn.primary-btn,
+body a.primary-btn {
     border: none;
     border-radius: var(--radius-md);
     background-color: var(--color-primary);
+    color: var(--color-foreground);
 }
 
-body .q-btn.secondary-btn {
+body .q-btn.secondary-btn,
+body a.secondary-btn {
     border: none;
     border-radius: var(--radius-md);
     background-color: transparent;
+    color: var(--color-foreground);
 }
 
-body .q-btn.secondary-btn:hover {
+body .q-btn.secondary-btn:hover,
+body a.secondary-btn:hover {
     border: none;
     border-radius: var(--radius-md);
     background-color: color-mix(in srgb, var(--color-foreground), transparent 98%);

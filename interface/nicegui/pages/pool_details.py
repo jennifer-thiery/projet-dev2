@@ -46,11 +46,11 @@ def pool_details_page(pool, bracket_type):
     with ui.column().classes("min-h-screen w-full maw-w-6xl p-[var(--space-lg)] bg-[var(--color-background)]"):
         with ui.row().classes("w-full items-center justify-between gap-4 flex-wrap"):
             ui.label(f"Détails de la poule {pool.id}").classes("tab-title")
-            ui.button(
-                "Retour sur le tableau",
-                icon="chevron_left",
-                on_click=lambda: retour_tableau(bracket_type.name.lower()),
-            ).props("no-caps color=none").classes("primary-btn")
+            with ui.link("", f"/{bracket_type.name.lower()}").classes(
+                "primary-btn flex items-center gap-1 no-underline"
+            ):
+                ui.icon("chevron_left")
+                ui.label("Retour sur le tableau")
 
         with ui.column().classes("w-full gap-3 mb-[var(--space-lg)]"):
             with ui.row().classes("w-full items-center justify-between"):
@@ -96,7 +96,3 @@ def pool_details_page(pool, bracket_type):
                     .classes("table")
                     .on("rowClick", on_row_click)
                 )
-
-
-def retour_tableau(name):
-    ui.navigate.to(f"/{name}")
