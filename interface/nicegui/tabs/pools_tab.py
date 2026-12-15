@@ -26,8 +26,8 @@ def pools_tab(bracket: Bracket):
                     "w-full py-[var(--space-md)] border-b border-[var(--color-border)] bg-[var(--color-background)] text-base text-[var(--color-foreground)] font-semibold text-center"
                 )
 
-                for index, player in enumerate(pool.players):
-                    if index > 0:
+                for ranking, (player, *_) in enumerate(pool.ranking()):
+                    if ranking > 0:
                         ui.separator().classes("w-3/4 self-center bg-[var(--color-border)]")
                     ui.label(f"{player.firstname} {player.lastname}").classes(
                         "w-full p-[var(--space-md)] text-sm text-[var(--color-foreground)] font-semibold text-center"
