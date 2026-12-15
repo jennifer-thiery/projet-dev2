@@ -2,9 +2,8 @@ from sqlite3 import Error
 
 from nicegui import ui
 
-from data.action_db_tournament import load_tournament
-from data.match_export import export_tournament_results
 from data.database import reset_database
+from data.match_export import export_tournament_results
 from demo.generate_scores import generate_scores_bracket, generate_scores_pools
 from demo.import_players import import_player
 from domain.tournament import Tournament
@@ -75,12 +74,11 @@ def export_gui() -> None:
 def erase_tournament(tournament) -> None:
     try:
         reset_database()
-        reloaded_tournament = load_tournament()
     except Error as error:
         ui.notify(f"Suppression impossible ({error}).", severity="error")
         return
 
-    # MOdification du tournoi en mémoire après la suppression
-    tournament.all_players[:] = reloaded_tournament.all_players
-    tournament.brackets[:] = reloaded_tournament.brackets
+    tournament.all_players.clear()
+    for bracket in tournament.brackets:
+        bracket.clear()
     ui.notify("Le tournoi a été supprimé.")
