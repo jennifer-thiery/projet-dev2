@@ -2,6 +2,7 @@ from sqlite3 import Error
 
 from nicegui import ui
 
+from data.match_export import export_tournament_results
 from demo.generate_scores import generate_scores_bracket, generate_scores_pools
 from demo.import_players import import_player
 from domain.tournament import Tournament
@@ -32,6 +33,7 @@ def demo_tab(tournament: Tournament):
         ui.button(
             "Exporter le tournoi vers csv",
             icon="import_export",
+            on_click=lambda: export_gui(),
         ).props("unelevated no-caps color=none").classes("primary-btn")
 
 
@@ -60,4 +62,9 @@ def generate_score_for_pool(tournament) -> None:
     generate_scores_pools(tournament)
     ui.notify("Génération des résultats pour les poules terminée.")
 
+    return
+
+def export_gui():
+    export_tournament_results()
+    ui.notify("Le fichier a bien été exporter")
     return
