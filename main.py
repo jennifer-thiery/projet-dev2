@@ -14,12 +14,13 @@ def launch_gui():
 
 def main():
     parser = argparse.ArgumentParser(description="Gestionnaire de tournoi de tennis de table")
-    parser.add_argument(
-        "--interface",
-        choices=["tui", "gui"],
-        default="tui",
-        help="Type d'interface à lancer (tui par défaut)",
-    )
+
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("-t", "--tui", action="store_true", help="Lancer l'interface terminal (TUI)")
+    group.add_argument("-g", "--gui", action="store_true", help="Lancer l'interface graphique (GUI)")
+
+    parser.add_argument("-d", "--demo", action="store_true", help="Lancer en mode démonstration")
+
     args = parser.parse_args()
 
     try:
@@ -27,14 +28,15 @@ def main():
     except Error as error:
         raise SystemExit(f"Impossible d'ouvrir la base du tournoi ({error}).") from error
 
-    if args.interface == "tui":
+    # Default: GUI
+    if args.tui:
         from interface.textual.tui_textual import TableTennisTournamentManager as TournamentTUI
 
-        TournamentTUI(tournament=tournament).run()
-    elif args.interface == "gui":
+        TournamentTUI(tournament=tournament, demo=args.demo).run()
+    else:
         from interface.nicegui.gui_nicegui import run as TournamentGUI
 
-        TournamentGUI(tournament=tournament)
+        TournamentGUI(tournament=tournament, demo=args.demo)
 
 
 if __name__ in {"__main__", "__mp_main__"}:

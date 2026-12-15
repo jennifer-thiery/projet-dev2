@@ -14,7 +14,7 @@ app.add_static_files("/static", Path(__file__).parent / "static")
 ui.add_head_html('<link rel="stylesheet" href="/static/style/main.css">', shared=True)
 
 
-def run(tournament: Tournament):
+def run(tournament: Tournament, demo: bool = False):
     @ui.page("/players/edit/{licence_number}")
     def edit_player(licence_number):
         edit_player_form(licence_number, tournament)

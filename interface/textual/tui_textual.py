@@ -16,7 +16,7 @@ class TableTennisTournamentManager(App):
 
     CSS_PATH = "style.tcss"
 
-    def __init__(self, tournament: Tournament) -> None:
+    def __init__(self, tournament: Tournament, demo: bool = False) -> None:
         super().__init__()
         self.tournament = tournament
 
