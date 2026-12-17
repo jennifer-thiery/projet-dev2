@@ -7,7 +7,7 @@ from data.action_db_players import (
 )
 from data.action_db_tournament import save_new_brackets
 from domain.bracket import Bracket
-from domain.enums import BracketType
+from domain.enums import BracketType, MatchType
 from domain.error import ExistingLicenceError
 from domain.player import Player
 
@@ -140,7 +140,7 @@ class Tournament:
                 brackets[bracket_type.bracket_index].add_player(player)
         self.check_enough_players(brackets)
         for bracket in brackets:
-            if len(bracket.players) > 6:
+            if len(bracket.players) >= 6:
                 bracket.create_pools()
         save_new_brackets(brackets)
 
@@ -150,6 +150,12 @@ class Tournament:
                 new_index = bracket.type.bracket_index + 1
                 if new_index == len(brackets):
                     new_index -= 2
+                elif new_index == BracketType.JUNIOR.index + 1:
+                    for player in bracket.players:
+                        if not player.second_bracket:
+                            player.second_bracket = True
+                            for new_bracket in player.get_brackets():
+                                new_bracket.add_player(player)
                 for player in bracket.players:
                     if brackets[new_index].is_player_in(player.licence_number) == -1:
                         brackets[new_index].add_player(player)
