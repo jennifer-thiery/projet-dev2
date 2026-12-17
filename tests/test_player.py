@@ -1,3 +1,5 @@
+"""Usage d'IA : aucune"""
+
 import unittest
 from datetime import date, datetime
 
@@ -68,32 +70,44 @@ class TestPlayer(unittest.TestCase):
         self.assertEqual(players[4].get_brackets(), [BracketType.JUNIOR, BracketType.EXPERT])  # C6 - 10 - 2
         self.assertEqual(players[5].get_brackets(), [BracketType.EXPERT])  # B0 - 22 - 1
 
-    def test_check_licence_number(self):
+    def test_check_licence_number_ok(self):
         self.assertIsNone(Player.check_licence_number("12345678"))
+
+    def test_check_licence_number_wrong_format(self):
         self.assertRaises(InvalidLicenceFormatError, Player.check_licence_number, "1234")
         self.assertRaises(InvalidLicenceFormatError, Player.check_licence_number, "1234567a")
 
-    def test_check_birthdate_format(self):
+    def test_check_birthdate_format_ok(self):
         self.assertEqual(Player.check_birthdate_format("17/05/2005"), date(2005, 5, 17))
-        self.assertRaises(InvalidBirthdateError, Player.check_birthdate_format, "32/06/2000")  # date inexistante
-        self.assertRaises(InvalidBirthdateError, Player.check_birthdate_format, "17-05-2005")  # mauvais format
 
-    def test_check_federation_ranking(self):
+    def test_check_birthdate_format_nonexistent_date(self):
+        self.assertRaises(InvalidBirthdateError, Player.check_birthdate_format, "32/06/2000")
+
+    def test_check_birthdate_format_wrong_format(self):
+        self.assertRaises(InvalidBirthdateError, Player.check_birthdate_format, "17-05-2005")
+
+    def test_check_federation_ranking_ok(self):
         self.assertIsNone(Player.check_federation_ranking("D0"))
+
+    def test_check_federation_ranking_nonexistent_ranking(self):
         self.assertRaises(InvalidRankingError, Player.check_federation_ranking, "A")
         self.assertRaises(InvalidRankingError, Player.check_federation_ranking, "Z9")
         self.assertRaises(InvalidRankingError, Player.check_federation_ranking, "00")
 
-    def test_check_email(self):
+    def test_check_email_ok(self):
         self.assertIsNone(Player.check_email("test@example.com"))
+
+    def test_check_email_wrong_format(self):
         self.assertRaises(InvalidEmailError, Player.check_email, "test-accents-é@example.com")
         self.assertRaises(InvalidEmailError, Player.check_email, "test.com")
         self.assertRaises(InvalidEmailError, Player.check_email, "test@example")
         self.assertRaises(InvalidEmailError, Player.check_email, "test")
 
-    def test_check_phone_number(self):
+    def test_check_phone_number_ok(self):
         self.assertIsNone(Player.check_phone_number("0412345678"))
         self.assertIsNone(Player.check_phone_number("+32412345678"))
+
+    def test_check_phone_number_wrong_format(self):
         self.assertRaises(InvalidPhoneNumberError, Player.check_phone_number, "0412")
         self.assertRaises(InvalidPhoneNumberError, Player.check_phone_number, "abcdefg")
 
