@@ -68,3 +68,9 @@ class FederationRanking(StrEnum):
     @property
     def ranking_weight(self) -> int:
         return list(FederationRanking).index(self)
+
+
+class State(StrEnum):
+    NOT_STARTED = "Pas commencé"
+    IN_PROGRESS = "En cours"
+    FINISHED = "Terminé"

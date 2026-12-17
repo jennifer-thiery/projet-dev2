@@ -7,7 +7,7 @@ from data.action_db_players import (
 )
 from data.action_db_tournament import save_new_brackets
 from domain.bracket import Bracket
-from domain.enums import BracketType, MatchType
+from domain.enums import BracketType, State
 from domain.error import ExistingLicenceError
 from domain.player import Player
 
@@ -17,6 +17,7 @@ class Tournament:
         self.__name: str = "Open de la Saint-Nicolas"
         self.__all_players: list[Player] = list(players) if players else []
         self.__brackets = [Bracket(bracket_type) for bracket_type in BracketType]
+        self.__state: State = State.IN_PROGRESS
 
     @property
     def name(self) -> str:
@@ -159,3 +160,17 @@ class Tournament:
                 for player in bracket.players:
                     if brackets[new_index].is_player_in(player.licence_number) == -1:
                         brackets[new_index].add_player(player)
+
+    @property
+    def state(self) -> State:
+        return self.__state
+
+    def start_tournament(self) -> State:
+        if self.__state != State.NOT_STARTED:
+            raise ValueError("Le tournoi a déjà commencé ou est terminé.")
+        self.__state = State.IN_PROGRESS
+
+    def finish_tournament(self) -> State:
+        if self.__state != State.IN_PROGRESS:
+            raise ValueError("Le tournoi doit être en cours pour être terminé.")
+        self.__state = State.FINISHED
