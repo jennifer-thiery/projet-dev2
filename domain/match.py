@@ -75,14 +75,5 @@ class Match:
         self.__scores = wins
         self.__sets = tuple(validated_sets)
 
-    def match_overview(self) -> str:
-        return (
-            f"ID : {self.__id}\n"
-            f"Type : {self.__type}\n"
-            f"Scores : {self.__scores}\n"
-            f"Joueurs : {[(player.firstname() + ' ' + player.last_name()) for player in self.__players]}\n"
-            f"Gagnant : {self.__winner.player_overview() if self.__winner else 'Aucun gagnant'}\n"
-        )
-
     def is_played(self) -> bool:
         return self.winner is not None

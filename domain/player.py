@@ -59,9 +59,13 @@ class Player:
                 Lève InvalidLicenceFormatError si la licence (licence_number) n'est pas composé  de 8 chiffres.
                 Lève InvalidBirthdateError si la date de naissance n'est pas dans le bon format (JJ/MM/AAAA).
                 Lève InvalidRankingError si le classement fédéral (federation_ranking) n'est pas une valeur valide (RM-01).
+                Lève InvalidEmailError si le mail est invalide.
+                Lève InvalidPhoneNumberError si le numéro de téléphone est invalide.
         """
         self.check_licence_number(licence_number)
         self.check_federation_ranking(federation_ranking)
+        self.check_email(email)
+        self.check_phone_number(phone_number)
 
         self.__licence_number = licence_number
         self.__firstname = firstname
@@ -187,12 +191,3 @@ class Player:
                 case _:
                     pass
         return brackets_list
-
-    def player_overview(self) -> str:
-        return (
-            f"Joueur : {self.__firstname} {self.__lastname} ({self.__licence_number})\n"
-            f"Date de naissance : {self.__birthdate.strftime('%d/%m/%Y')} ({self.get_age(date.today().year)} ans)\n"
-            f"Classement : {self.__federation_ranking}\n"
-            f"Club : {self.__club}\n"
-            f"Coordonées : {self.__email} | {self.__phone_number}\n"
-        )
