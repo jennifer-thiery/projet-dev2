@@ -7,6 +7,7 @@ from data.match_export import export_tournament_results
 from demo.generate_scores import generate_scores_bracket, generate_scores_pools
 from demo.import_players import import_player
 from domain.tournament import Tournament
+from interface.nicegui.tabs.brackets_tab import brackets_tab
 
 
 def demo_tab(tournament: Tournament):
@@ -53,23 +54,31 @@ def import_player_to_app(tournament) -> None:
     return
 
 
+def refresh_bracket_pages(tournament) -> None:
+    for bracket in tournament.brackets:
+        bracket.create_matches_from_qualified()
+    brackets_tab.refresh()
+
+
 def generate_score_for_bracket(tournament) -> None:
     generate_scores_bracket(tournament)
     ui.notify("Génération des résultats pour les arbres terminée.")
-
+    refresh_bracket_pages(tournament)
     return
 
 
 def generate_score_for_pool(tournament) -> None:
     generate_scores_pools(tournament)
     ui.notify("Génération des résultats pour les poules terminée.")
-
+    refresh_bracket_pages(tournament)
     return
+
 
 def export_gui() -> None:
     export_tournament_results()
     ui.notify("Le fichier a bien été exporter")
     return
+
 
 def erase_tournament(tournament) -> None:
     try:

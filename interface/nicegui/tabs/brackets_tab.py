@@ -3,27 +3,104 @@ from sqlite3 import Error
 from nicegui import ui
 
 from data.action_db_tournament import load_tournament
+from domain.enums import MatchType, State
 from domain.tournament import Tournament
 
 
 def brackets_tab(tournament: Tournament):
+    @ui.refreshable
+    def display_brackets_cards():
+        # if brackets not generated yet
+        if all(len(b.players) == 0 for b in tournament.brackets):
+            with ui.column().classes("w-full h-full items-center justify-center gap-1"):
+                ui.label("Aucun tableau généré pour le moment").classes("text-lg font-semibold")
+                ui.label("Cliquez sur le bouton « Générer les tableaux et les poules ».").classes(
+                    "text-sm text-[var(--color-muted-foreground)]"
+                )
+            return
+
+        with ui.grid(columns=2).classes("w-full gap-8 justify-center"):
+            for bracket in tournament.brackets:
+                with ui.card().classes(
+                    "w-full border border-[var(--color-border)] rounded-md bg-transparent no-shadow p-6"
+                ):
+                    is_finished = bracket.current_state == MatchType.FINAL and bracket.matches[-1].is_played()
+
+                    # Bracket and state badge
+                    with ui.row().classes("w-full items-center justify-between"):
+                        ui.label(bracket.type).classes("text-lg font-bold")
+
+                        if tournament.state != State.NOT_STARTED:
+                            state = State.FINISHED if is_finished else State.IN_PROGRESS
+                            state_css = (
+                                "border border-green-800 bg-green-800/20"
+                                if is_finished
+                                else "border border-[var(--color-primary)] bg-[var(--color-primary)]/20"
+                            )
+                            ui.badge(state.value, color=None).classes(
+                                f"px-3 py-1 rounded-full text-[var(--color-foreground)] {state_css}"
+                            )
+
+                    # Nbr players and matchs' pregression
+                    with ui.row().classes("w-full items-end justify-between gap-16"):
+                        with ui.column().classes("gap-0"):
+                            ui.label(len(bracket.players)).classes("text-2xl font-bold")
+                            ui.label("Joueurs").classes("text-sm text-[var(--color-muted-foreground)]")
+
+                        with ui.column().classes("flex-1 gap-1"):
+                            all_matches = list(bracket.matches)
+                            for pool in bracket.pools:
+                                for match in pool.matches:
+                                    all_matches.append(match)
+
+                            total_matches = sum(len(p.matches) for p in bracket.pools) + len(bracket.pools) * 2 - 1
+                            played_matches = sum(1 for m in all_matches if m.is_played())
+                            progress = played_matches / total_matches if total_matches > 0 else 0
+
+                            with ui.row().classes("w-full items-end justify-between"):
+                                ui.label(f"{played_matches} / {total_matches} matchs").classes("text-sm font-medium")
+                                ui.label(f"{int(progress * 100)}%").classes(
+                                    "text-sm text-[var(--color-muted-foreground)]"
+                                )
+                            ui.linear_progress(value=progress, show_value=False, color=None).props("rounded").classes(
+                                "w-full h-2 mb-2 text-[var(--color-primary)] !bg-[var(--color-border)]"
+                            )
+
+                    ui.separator().classes("bg-[var(--color-border)]")
+
+                    with ui.row().classes("w-full items-center justify-between"):
+                        with ui.column().classes("gap-0"):
+                            if is_finished:
+                                winner = bracket.matches[-1].winner
+                                ui.label("Phase finale terminée").classes("text-sm text-[var(--color-foreground)]")
+                                if winner:
+                                    with ui.row().classes("items-center gap-4"):
+                                        ui.icon("emoji_events")
+                                        ui.label(f"{winner.firstname} {winner.lastname}").classes(
+                                            "text-md font-semibold"
+                                        )
+                            else:
+                                ui.label(f"Phase actuelle : {bracket.current_state.value}").classes(
+                                    "text-sm text-[var(--color-muted-foreground)]"
+                                )
+
+    def add_players_to_brackets() -> None:
+        try:
+            tournament.add_players_to_brackets()
+            saved_tournament = load_tournament()
+        except (Error, ValueError) as error:
+            ui.notify(f"Ajout des joueurs impossible ({error}).", severity="error")
+            return
+
+        for bracket, saved_bracket in zip(tournament.brackets, saved_tournament.brackets):
+            bracket.players[:] = saved_bracket.players
+            bracket.pools[:] = saved_bracket.pools
+            bracket.matches[:] = saved_bracket.matches
+
+        ui.notify("Joueurs ajoutés aux tableaux et tournoi sauvegardé.")
+        display_brackets_cards.refresh()
+
     with ui.column().classes("tab-content"):
-
-
-def add_players_to_brackets(tournament: Tournament) -> None:
-    try:
-        tournament.add_players_to_brackets()
-        saved_tournament = load_tournament()
-    except (Error, ValueError) as error:
-        ui.notify(f"Ajout des joueurs impossible ({error}).", severity="error")
-        return
-
-    for bracket, saved_bracket in zip(tournament.brackets, saved_tournament.brackets):
-        bracket.players[:] = saved_bracket.players
-        bracket.pools[:] = saved_bracket.pools
-        bracket.matches[:] = saved_bracket.matches
-
-    ui.notify("Joueurs ajoutés aux tableaux et tournoi sauvegardé.")
         with ui.row().classes("w-full flex flex-wrap items-center justify-between gap-4"):
             ui.label("Tableaux").classes("tab-title")
             ui.button(
@@ -31,3 +108,5 @@ def add_players_to_brackets(tournament: Tournament) -> None:
                 icon="cached",
                 on_click=lambda: add_players_to_brackets(),
             ).props("unelevated no-caps color=none").classes("primary-btn")
+
+        display_brackets_cards()

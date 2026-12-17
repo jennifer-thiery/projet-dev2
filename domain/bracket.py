@@ -11,7 +11,7 @@ class Bracket:
         self.__type = type
         self.__players: list[Player] = []
         self.__pools: list[Pool] = []
-        self.__matches = []
+        self.__matches = []  # Only final phase matches
         self.__current_state = phase
 
     @property
