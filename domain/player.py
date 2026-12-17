@@ -157,7 +157,12 @@ class Player:
         PRE  :  Le joueur a un classement fédéral valide.
                 Le joueur a défini s'il voulait jouer dans un deuxième tableau.
         POST :  Renvoie la liste de types de tableaux (1 ou 2 types) dans lesquels le joueur va jouer.
-                Le choix des tableaux est selon le classement du joueur et/ou l'âge (RM-01).
+                Le choix des tableaux est déterminé par le classement et l'âge du joueur (RM-01):
+                    - Les jeunes (moins de 15 ans)
+                    - Débutants (classement NC à E0)
+                    - Intermédiaires (classement D6 à D0)
+                    - Confirmés (classement C6 et au-dessus)
+
         """
         max_beginner = FederationRanking.E0.ranking_weight
         max_itermediate = FederationRanking.D0.ranking_weight
