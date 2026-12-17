@@ -8,12 +8,6 @@ from domain.tournament import Tournament
 
 def brackets_tab(tournament: Tournament):
     with ui.column().classes("tab-content"):
-        ui.label("Tableaux").classes("tab-title")
-        ui.button(
-            "Ajouter les joueurs aux tableaux",
-            icon="group_add",
-            on_click=lambda: add_players_to_brackets(tournament),
-        ).props("unelevated no-caps color=none").classes("primary-btn")
 
 
 def add_players_to_brackets(tournament: Tournament) -> None:
@@ -30,3 +24,10 @@ def add_players_to_brackets(tournament: Tournament) -> None:
         bracket.matches[:] = saved_bracket.matches
 
     ui.notify("Joueurs ajoutés aux tableaux et tournoi sauvegardé.")
+        with ui.row().classes("w-full flex flex-wrap items-center justify-between gap-4"):
+            ui.label("Tableaux").classes("tab-title")
+            ui.button(
+                "Générer les tableaux et les poules",
+                icon="cached",
+                on_click=lambda: add_players_to_brackets(),
+            ).props("unelevated no-caps color=none").classes("primary-btn")

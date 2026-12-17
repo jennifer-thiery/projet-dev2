@@ -13,7 +13,7 @@ def final_phase_tab(bracket: Bracket) -> None:
     ui.label(f"Tableau des {bracket.type} : Phase finale").classes("tab-title")
 
     with ui.element("div").classes("w-full overflow-x-auto"):
-        tree = ui.row().classes("w-max min-w-full jusify-between gap-2")
+        tree = ui.row().classes("w-max min-w-full justify-between gap-2")
 
     first_round = (bracket.matches[0].type if bracket.matches else bracket.first_final_round()) or MatchType.FINAL
 

@@ -39,6 +39,7 @@ def run(tournament: Tournament, demo: bool = False):
 
                 ui.separator().classes("nav-separator")
 
+                ui.label("Tableaux").classes("text-sm text-[var(--color-muted-foreground)] font-bold uppercase mb-2")
                 with ui.column().classes("w-full gap-4"):
                     for bracket in tournament.brackets:
                         path = f"/{bracket.type.name.lower()}"

@@ -37,7 +37,11 @@ def player_tab(tournament: Tournament) -> None:
 
     with ui.column().classes("tab-content"):
         with ui.row().classes("w-full flex flex-wrap items-center justify-between gap-4"):
-            ui.label("Liste des participants").classes("tab-title")
+            with ui.column().classes("gap-0"):
+                ui.label("Liste des participants").classes("tab-title !m-0")
+                ui.label("Cliquez sur un joueur pour le modifier ou supprimer.").classes(
+                    "text[var(--text-sm)] text-[var(--color-muted-foreground)]"
+                )
             with ui.link("", "/players/new").classes("primary-btn"):
                 ui.icon("person_add")
                 ui.label("Ajouter un joueur")
