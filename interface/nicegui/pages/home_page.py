@@ -1,17 +1,16 @@
 from nicegui import ui
 
 from domain.tournament import Tournament
-from interface.nicegui.tabs.brackets_tab import brackets_tab
+from interface.nicegui.tabs.demo_tab import demo_tab
 from interface.nicegui.tabs.player_tab import player_tab
 from interface.nicegui.tabs.tournament_tab import tournament_tab
-from interface.nicegui.tabs.demo_tab import demo_tab 
 
-def home_page(tournament: Tournament, active_tab: str | None = None):
+
+def home_page(tournament: Tournament, active_tab: str | None = None, on_bracket_generation=lambda: None):
     tabs = {
         "/players": ("Liste des participants", player_tab),
-        "/brackets": ("Tableaux", brackets_tab),
-        "/tournament": ("Tournoi", tournament_tab),
-        "/demo" : ("Demo", demo_tab),
+        "/tournament": ("Tournoi", lambda t: tournament_tab(t, on_bracket_generation)),
+        "/demo": ("Demo", demo_tab),
     }
 
     with ui.column().classes("w-full gap-0"):
