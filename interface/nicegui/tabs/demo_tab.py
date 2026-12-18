@@ -14,20 +14,20 @@ def demo_tab(tournament: Tournament):
         ui.button(
             "Importer des participants",
             icon="person_add",
-            on_click=lambda: import_player_to_app(tournament),
+            on_click=lambda: import_player_to_app(),
         ).props("unelevated no-caps color=none").classes("primary-btn")
         ui.button(
             "Générer des scores aléatoires pour les poules",
             icon="scoreboard",
-            on_click=lambda: generate_score_for_pool(tournament),
+            on_click=lambda: generate_score_for_pool(),
         ).props("unelevated no-caps color=none").classes("primary-btn")
         ui.button(
             "Générer des scores aléatoires pour les arbres",
             icon="emoji_events",
-            on_click=lambda: generate_score_for_bracket(tournament),
+            on_click=lambda: generate_score_for_bracket(),
         ).props("unelevated no-caps color=none").classes("primary-btn")
 
-    def import_player_to_app(tournament) -> None:
+    def import_player_to_app() -> None:
         try:
             playertab = import_player()
         except (OSError, TypeError, ValueError, Error) as error:
@@ -47,11 +47,11 @@ def demo_tab(tournament: Tournament):
     def generate_score_for_bracket() -> None:
         generate_scores_bracket(tournament)
         ui.notify("Génération des résultats pour les arbres terminée.")
-        refresh_bracket_pages(tournament)
+        refresh_bracket_pages()
         return
 
     def generate_score_for_pool() -> None:
         generate_scores_pools(tournament)
         ui.notify("Génération des résultats pour les poules terminée.")
-        refresh_bracket_pages(tournament)
+        refresh_bracket_pages()
         return

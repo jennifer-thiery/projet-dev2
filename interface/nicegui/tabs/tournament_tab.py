@@ -9,6 +9,7 @@ from domain.enums import MatchType, State
 from domain.tournament import Tournament
 
 
+@ui.refreshable
 def tournament_tab(tournament: Tournament, on_bracket_generation=lambda: None):
     @ui.refreshable
     def display_brackets_cards():
