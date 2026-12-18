@@ -1,25 +1,35 @@
-# projet-dev2
+# Logiciel de gestion de tournoi de tennis de table – M. Delvaux
 
-# Installation 
+## Installation
 
-Pour installer le projet crée et activer l'environnement 
-
-```BASH
-python -m venv .venv
+###  1. Cloner le projet
+```
+git clone https://github.com/jennifer-thiery/projet-dev2.git
+cd projet-dev2
 ```
 
-```BASH
-.venv/Scripts/activate
+### 2. Créer et activer un environnement virtuel
+```
+python -m venv .venv        # Créer .venv
+.venv\Scripts\activate      # Activer venv : Windows
+source .venv/bin/activate   # Activer venv : Linux / MacOs
 ```
 
-Ensuite installer les requirements 
-
-```BASH
+### 3. Installer les dépendances
+```
 pip install -r requirements.txt
 ```
 
-Ensuite pour le run 
-```BASH
-python .\main.py
+## Utilisation
+
+Lancez le programme depuis la racine du projet :
+```
+python main.py
 ```
 
+**Options :**
+| Options courtes | Options longues | Description |
+|:-----|:-----|:-----|
+| `-g` | `--gui` | Lance l'interface graphique NiceGUI (par défaut). |
+| `-t` | `--tui` | Lance l'interface terminal Textual. |
+| `-d` | `--demo` | Lance le logiciel en mode démonstration. |
