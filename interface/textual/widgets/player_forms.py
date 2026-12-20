@@ -4,14 +4,21 @@ from textual.app import ComposeResult
 from textual.containers import VerticalScroll
 from textual.screen import Screen
 from textual.validation import ValidationResult, Validator
-from textual.widgets import Button, Checkbox, Footer, Header, Input, Label, Static
+from textual.widgets import Button, Checkbox, Footer, Header, Input, Label, Select, Static
 
-from domain.error import ExistingLicenceError, InvalidBirthdateError, InvalidLicenceFormatError, InvalidRankingError
+from domain.enums import FederationRanking
+from domain.error import (
+    ExistingLicenceError,
+    InvalidBirthdateError,
+    InvalidEmailError,
+    InvalidLicenceFormatError,
+    InvalidPhoneNumberError,
+)
 from domain.player import Player
 from interface.textual.widgets.confirm_modal import ConfirmModal
 
 
-# Validators to check if input isn't empty, licence number and date at asked format
+# Validators to check if input isn't empty and format of licence number, date, email, phone number ...
 class NotEmpty(Validator):
     def validate(self, value: str) -> ValidationResult:
         if value.strip():
@@ -43,11 +50,20 @@ class DateFormat(Validator):
         return self.success()
 
 
-class Ranking(Validator):
+class Email(Validator):
     def validate(self, value: str) -> ValidationResult:
         try:
-            Player.check_federation_ranking(value)
-        except InvalidRankingError as error:
+            Player.check_email(value)
+        except InvalidEmailError as error:
+            return self.failure(str(error))
+        return self.success()
+
+
+class PhoneNumber(Validator):
+    def validate(self, value: str) -> ValidationResult:
+        try:
+            Player.check_phone_number(value)
+        except InvalidPhoneNumberError as error:
             return self.failure(str(error))
         return self.success()
 
@@ -73,9 +89,9 @@ class AddPlayerForm(Screen[bool]):
             ("lastname", "Nom", [NotEmpty()]),
             ("birthdate", "Date de naissance", [DateFormat()]),
             ("club", "Club", [NotEmpty()]),
-            ("federation_ranking", "Classement fédéral", [Ranking()]),
-            ("email", "Email", [NotEmpty()]),
-            ("phone_number", "Numéro de téléphone", [NotEmpty()]),
+            ("federation_ranking", "Classement fédéral", []),
+            ("email", "Email", [Email()]),
+            ("phone_number", "Numéro de téléphone", [PhoneNumber()]),
         ]
 
         yield Header()
@@ -83,9 +99,19 @@ class AddPlayerForm(Screen[bool]):
         with VerticalScroll():
             for field, label, validators in self.__player_fields:
                 value = getattr(self.__player, field) if self.__player else ""
+                yield Label(label)
+                if field == "federation_ranking":
+                    options = {
+                        "options": [(rank.value, rank.value) for rank in FederationRanking],
+                        "allow_blank": False,
+                        "id": field,
+                    }
+                    if self.__player:
+                        options["value"] = value
+                    yield Select(**options)
+                    continue
                 if field == "birthdate" and self.__player:
                     value = value.strftime("%d/%m/%Y")
-                yield Label(label)
                 yield Input(value=value, placeholder=label, id=field, validators=validators, validate_on=["blur"])
                 yield Static("", id=f"error_{field}")
             if self.__player is None:
@@ -100,7 +126,7 @@ class AddPlayerForm(Screen[bool]):
         if event.button.id == "save":
             if not self.validate_fields():
                 return
-            fields = {field: self.get_widget_by_id(field, Input).value for field, _, _ in self.__player_fields}
+            fields = {field: self.get_widget_by_id(field).value for field, _, _ in self.__player_fields}
             try:
                 fields["birthdate"] = Player.check_birthdate_format(fields["birthdate"])
                 if self.__player is None:

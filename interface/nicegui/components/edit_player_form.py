@@ -120,9 +120,9 @@ def edit_player_form(licence_number, tournament):
                     "outlined stack-label dark"
                 )
 
-                ranking_select = ui.select(list(FederationRanking), value=player.federation_ranking).props(
-                    "outlined stack-label dark"
-                )
+                ranking_select = ui.select(
+                    list(FederationRanking), value=player.federation_ranking, label="Classement"
+                ).props("outlined stack-label dark")
 
                 email_input = ui.input("Email", value=player.email, validation=validate_email).props(
                     "outlined stack-label dark"

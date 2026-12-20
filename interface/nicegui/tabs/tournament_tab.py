@@ -44,7 +44,7 @@ def tournament_tab(tournament: Tournament, on_bracket_generation=lambda: None):
                                 f"px-3 py-1 rounded-full text-[var(--color-foreground)] {state_css}"
                             )
 
-                    # Nbr players and matchs' pregression
+                    # Nbr players and matchs' progression
                     with ui.row().classes("w-full items-end justify-between gap-16"):
                         with ui.column().classes("gap-0"):
                             ui.label(len(bracket.players)).classes("text-2xl font-bold")

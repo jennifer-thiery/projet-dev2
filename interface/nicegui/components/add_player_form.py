@@ -17,6 +17,14 @@ def validate_empty_input(value) -> str | None:
     return None
 
 
+def validate_birthdate(value) -> str | None:
+    try:
+        Player.check_birthdate_format(str(value or "").strip())
+    except InvalidBirthdateError as error:
+        return str(error)
+    return None
+
+
 def validate_email(value) -> str | None:
     try:
         Player.check_email(value)
@@ -68,7 +76,7 @@ def add_player_form(tournament):
                     "outlined stack-label dark"
                 )
 
-                with ui.input("Date de naissance", placeholder="JJ/MM/AAAA", validation=validate_empty_input).props(
+                with ui.input("Date de naissance", placeholder="JJ/MM/AAAA", validation=validate_birthdate).props(
                     "outlined stack-label dark"
                 ) as birthdate_input:
                     with ui.menu().props("no-parent-event").classes("p-0") as menu:
@@ -105,37 +113,29 @@ def add_player_form(tournament):
                 ui.label("Deuxième tableau").classes("text-sm font-medium text-slate-200")
                 second_bracket = ui.toggle(["oui", "non"], value="non").props("unelevated").classes("w-fit")
 
+            inputs = [
+                (licence_input, validate_licence),
+                (firstname_input, validate_empty_input),
+                (lastname_input, validate_empty_input),
+                (birthdate_input, validate_birthdate),
+                (club_input, validate_empty_input),
+                (email_input, validate_email),
+                (phone_input, validate_phone_number),
+            ]
+
+            def is_form_valid() -> bool:
+                inputs_valid = all(validator(field.value or "") is None for field, validator in inputs)
+                return inputs_valid and ranking_select.value is not None
+
+            def update_save_button() -> None:
+                save_button.set_enabled(is_form_valid())
+
             def save_and_quit():
-                if not licence_input.validate():
-                    ui.notify("Je vous arrête tout de suite, ce n'est pas un format de licence valable")
-                    return
-                if tournament.player_pointer(licence_input.value) is not None:
-                    ui.notify("Je vous arrête tout de suite, cette licence existe déjà pour un autre joueur")
-                    return
-                inputs = [
-                    licence_input,
-                    firstname_input,
-                    lastname_input,
-                    club_input,
-                    email_input,
-                    phone_input,
-                ]
-
-                if not all(field.validate() for field in inputs):
-                    ui.notify("Je vous arrête tout de suite, les champs ne peuvent pas être vide")
-                    return
-                birthdate_str = str(birthdate_input.value or "").strip()
-
-                try:
-                    birthdate_obj = Player.check_birthdate_format(birthdate_str)
-                except InvalidBirthdateError as error:
-                    ui.notify(str(error))
-
                 new_player = Player(
                     licence_input.value,
                     firstname_input.value,
                     lastname_input.value,
-                    birthdate_obj,
+                    Player.check_birthdate_format(str(birthdate_input.value).strip()),
                     club_input.value,
                     ranking_select.value,
                     email_input.value,
@@ -149,6 +149,13 @@ def add_player_form(tournament):
                 ui.button("Annuler", color=None, on_click=lambda: ui.navigate.to("/players")).props(
                     "no-caps unelevated"
                 ).classes("secondary-btn")
-                ui.button("Sauvegarder et quitter", icon="save", color=None, on_click=lambda: save_and_quit()).props(
-                    "no-caps unelevated"
-                ).classes("primary-btn")
+                save_button = (
+                    ui.button("Sauvegarder et quitter", icon="save", color=None, on_click=save_and_quit)
+                    .props("no-caps unelevated")
+                    .classes("primary-btn")
+                )
+
+            for field, _ in inputs:
+                field.on_value_change(update_save_button)
+            ranking_select.on_value_change(update_save_button)
+            update_save_button()
