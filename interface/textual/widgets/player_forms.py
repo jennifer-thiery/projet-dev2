@@ -114,9 +114,14 @@ class AddPlayerForm(Screen[bool]):
                     value = value.strftime("%d/%m/%Y")
                 yield Input(value=value, placeholder=label, id=field, validators=validators, validate_on=["blur"])
                 yield Static("", id=f"error_{field}")
+
             if self.__player is None:
                 yield Checkbox("Jouer un second tableau", id="second_bracket")
             else:
+                if self.__player.second_bracket:
+                    yield Checkbox("Jouer un second tableau", id="second_bracket", value=True)
+                else:
+                    yield Checkbox("Jouer un second tableau", id="second_bracket")
                 yield Button("Supprimer", id="remove", variant="error")
             yield Button("Enregistrer", id="save", disabled=self.__player is None)
 
@@ -129,12 +134,14 @@ class AddPlayerForm(Screen[bool]):
             fields = {field: self.get_widget_by_id(field).value for field, _, _ in self.__player_fields}
             try:
                 fields["birthdate"] = Player.check_birthdate_format(fields["birthdate"])
+                second_bracket = self.get_widget_by_id("second_bracket", Checkbox).value
                 if self.__player is None:
-                    second_bracket = self.get_widget_by_id("second_bracket", Checkbox).value
                     self.app.tournament.add_player_to_tournament(Player(**fields, second_bracket=second_bracket))
                     self.notify("Participant ajouté.")
                 else:
-                    self.app.tournament.edit_player(self.__player.licence_number, **fields)
+                    self.app.tournament.edit_player(
+                        self.__player.licence_number, **fields, second_bracket=second_bracket
+                    )
                     self.notify("Participant modifié.")
             except (Error, ValueError) as error:
                 self.notify(f"Enregistrement impossible ({error}).", severity="error")
