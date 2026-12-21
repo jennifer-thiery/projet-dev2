@@ -61,7 +61,7 @@ def run(tournament: Tournament, demo: bool = False):
                 ui.space()
                 ui.separator().classes("nav-separator")
 
-                links["/"] = ui.link("Accueil", "/").classes("nav-link")
+                links["/"] = ui.link("Accueil", "/tournament").classes("nav-link")
 
         def change_page(active_path, page, *args):
             active["path"] = active_path
@@ -72,13 +72,16 @@ def run(tournament: Tournament, demo: bool = False):
                     link.classes(remove="active-nav-link")
             page(*args)
 
-        routes = {"/": lambda: change_page("/", home_page, tournament)}
+        routes = {"/": lambda: change_page("/", home_page, tournament, demo)}
         for bracket in tournament.brackets:
             path = f"/{bracket.type.name.lower()}"
             routes[path] = lambda p=path, b=bracket: change_page(p, bracket_page, b)
 
-        for path in ["/players", "/tournament", "/demo"]:
-            routes[path] = lambda p=path: change_page("/", home_page, tournament, p, bracket_links.refresh)
+        list_tab = ["/tournament", "/players", "/demo"]
+        if demo:
+            list_tab.append("/k")
+        for path in list_tab:
+            routes[path] = lambda p=path: change_page("/", home_page, tournament, demo, p, bracket_links.refresh)
 
         with ui.column().classes("w-full min-h-screen bg-[var(--color-surface)]"):
             ui.sub_pages(routes).classes("w-full")

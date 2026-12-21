@@ -6,12 +6,15 @@ from interface.nicegui.tabs.player_tab import player_tab
 from interface.nicegui.tabs.tournament_tab import tournament_tab
 
 
-def home_page(tournament: Tournament, active_tab: str | None = None, on_bracket_generation=lambda: None):
+def home_page(
+    tournament: Tournament, demo: bool = False, active_tab: str | None = None, on_bracket_generation=lambda: None
+):
     tabs = {
-        "/players": ("Liste des participants", player_tab),
         "/tournament": ("Tournoi", lambda t: tournament_tab(t, on_bracket_generation)),
-        "/demo": ("Demo", demo_tab),
+        "/players": ("Liste des participants", player_tab),
     }
+    if demo:
+        tabs["/demo"] = ("Demo", demo_tab)
 
     with ui.column().classes("w-full gap-0"):
         with ui.row().classes("nav-tabs"):
