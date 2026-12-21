@@ -26,7 +26,7 @@ class BracketTab(Container):
 
     async def refresh_view(self) -> None:
         view = self.query_one("#view-select", Select).value
-        bracket = self.app.tournament.brackets[self.__bracket_type.bracket_index]
+        bracket = self.app.tournament.brackets[self.__bracket_type.index]
         if view == "final-phase":
             try:
                 if bracket.create_matches_from_qualified():

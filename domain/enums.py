@@ -8,7 +8,7 @@ class BracketType(StrEnum):
     EXPERT = "Confirmés"
 
     @property
-    def bracket_index(self) -> int:
+    def index(self) -> int:
         return int(list(BracketType).index(self))
 
     @staticmethod

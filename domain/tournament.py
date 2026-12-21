@@ -17,7 +17,7 @@ class Tournament:
         self.__name: str = "Open de la Saint-Nicolas"
         self.__all_players: list[Player] = list(players) if players else []
         self.__brackets = [Bracket(bracket_type) for bracket_type in BracketType]
-        self.__state: State = State.IN_PROGRESS
+        self.__state: State = State.NOT_STARTED
 
     @property
     def name(self) -> str:
@@ -138,7 +138,7 @@ class Tournament:
         brackets = [Bracket(bracket_type) for bracket_type in BracketType]
         for player in self.__all_players:
             for bracket_type in player.get_brackets():
-                brackets[bracket_type.bracket_index].add_player(player)
+                brackets[bracket_type.index].add_player(player)
         self.check_enough_players(brackets)
         for bracket in brackets:
             if len(bracket.players) >= 6:
@@ -148,7 +148,7 @@ class Tournament:
     def check_enough_players(self, brackets: list[Bracket]) -> None:
         for bracket in brackets:
             if len(bracket.players) < 6:
-                new_index = bracket.type.bracket_index + 1
+                new_index = bracket.type.index + 1
                 if new_index == len(brackets):
                     new_index -= 2
                 elif new_index == BracketType.JUNIOR.index + 1:
@@ -164,6 +164,9 @@ class Tournament:
     @property
     def state(self) -> State:
         return self.__state
+
+    def reset_state(self) -> None:
+        self.__state = State.NOT_STARTED
 
     def start_tournament(self) -> State:
         if self.__state != State.NOT_STARTED:

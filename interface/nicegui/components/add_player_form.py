@@ -9,6 +9,7 @@ from domain.error import (
     InvalidPhoneNumberError,
 )
 from domain.player import Player
+from interface.nicegui.tabs.tournament_tab import tournament_tab
 
 
 def validate_empty_input(value) -> str | None:
@@ -143,6 +144,7 @@ def add_player_form(tournament):
                     second_bracket.value == "oui",
                 )
                 tournament.add_player_to_tournament(new_player)
+                tournament_tab.refresh()
                 ui.navigate.to("/players")
 
             with ui.row().classes("w-full justify-end gap-3 border-t border-[var(--color-border)] pt-4"):

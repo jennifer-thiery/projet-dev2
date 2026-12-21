@@ -12,18 +12,25 @@ from domain.tournament import Tournament
 @ui.refreshable
 def tournament_tab(tournament: Tournament, on_bracket_generation=lambda: None):
     @ui.refreshable
+    def tournament_state():
+        if not all(len(b.players) == 0 for b in tournament.brackets):
+            ui.label(tournament.state)
+
+    @ui.refreshable
     def display_brackets_cards():
-        # if brackets not generated yet
-        if all(len(b.players) == 0 for b in tournament.brackets):
+        # if brackets not generted yet
+        if all(len(b.players) < 6 for b in tournament.brackets):
             with ui.column().classes("w-full h-full items-center justify-center gap-1"):
-                ui.label("Aucun tableau généré pour le moment").classes("text-lg font-semibold")
-                ui.label("Cliquez sur le bouton « Générer les tableaux et les poules ».").classes(
+                ui.label("Pas asser de joueurs dans le tounoi.").classes("text-lg font-semibold")
+                ui.label("Vous devez ajouter des joueurs pour voir les tableaux").classes(
                     "text-sm text-[var(--color-muted-foreground)]"
                 )
             return
 
         with ui.grid(columns=2).classes("w-full gap-8 justify-center"):
             for bracket in tournament.brackets:
+                if len(bracket.players) < 6:
+                    continue
                 with ui.card().classes(
                     "w-full border border-[var(--color-border)] rounded-md bg-transparent no-shadow p-6"
                 ):
@@ -108,8 +115,6 @@ def tournament_tab(tournament: Tournament, on_bracket_generation=lambda: None):
                 ui.button("Oui, supprimer", icon="delete", on_click=erase_tournament).props(
                     "unelevated color=negative"
                 ).classes("rounded-md")
-        if all(len(b.players) == 0 for b in tournament.brackets):
-            return
 
         with (
             ui.button(on_click=confirm_dialog.open)
@@ -128,8 +133,15 @@ def tournament_tab(tournament: Tournament, on_bracket_generation=lambda: None):
         ui.button(
             "Démarrer le tournoi",
             icon="play_arrow",
-            on_click=lambda: tournament.start_tournament(),
+            on_click=start_tournament,
         ).props("unelevated no-caps color=none").classes("primary-btn")
+
+    def start_tournament():
+        tournament.start_tournament()
+        tournament_state.refresh()
+        display_brackets_cards.refresh()
+        display_action_btns.refresh()
+        on_bracket_generation()
 
     def erase_tournament() -> None:
         try:
@@ -142,6 +154,7 @@ def tournament_tab(tournament: Tournament, on_bracket_generation=lambda: None):
         for bracket in tournament.brackets:
             bracket.clear()
         ui.notify("Le tournoi a été supprimé.")
+        tournament_state.refresh()
         display_brackets_cards.refresh()
         display_action_btns.refresh()
         on_bracket_generation()
@@ -166,23 +179,14 @@ def tournament_tab(tournament: Tournament, on_bracket_generation=lambda: None):
             bracket.players[:] = saved_bracket.players
             bracket.pools[:] = saved_bracket.pools
             bracket.matches[:] = saved_bracket.matches
-
-        ui.notify("Joueurs ajoutés aux tableaux et tournoi sauvegardé.")
-        display_brackets_cards.refresh()
-        display_action_btns.refresh()
         on_bracket_generation()
 
     with ui.column().classes("tab-content"):
         with ui.row().classes("w-full flex flex-wrap items-center justify-between gap-4"):
             ui.label("Tournoi").classes("tab-title")
+            tournament_state()
             with ui.row().classes("items-center gap-4"):
                 display_action_btns()
-
-                with ui.row().classes("items-center gap-4"):
-                    ui.button(
-                        "Générer les tableaux et les poules",
-                        icon="cached",
-                        on_click=lambda: add_players_to_brackets(),
-                    ).props("unelevated no-caps color=none").classes("primary-btn")
+        add_players_to_brackets()
 
         display_brackets_cards()

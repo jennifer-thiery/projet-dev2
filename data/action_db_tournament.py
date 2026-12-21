@@ -24,7 +24,7 @@ def load_tournament():
         for row in db.execute("SELECT * FROM brackets"):
             bracket_type = BracketType[row["type"]]
             bracket = Bracket(bracket_type, MatchType[row["phase"]])
-            tournament.brackets[bracket_type.bracket_index] = bracket
+            tournament.brackets[bracket_type.index] = bracket
 
             members = db.execute(
                 "SELECT licence_number FROM bracket_players WHERE bracket_type = ? ORDER BY position",

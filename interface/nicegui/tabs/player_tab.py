@@ -2,6 +2,7 @@ from datetime import datetime
 
 from nicegui import ui
 
+from domain.enums import State
 from domain.tournament import Tournament
 
 
@@ -42,11 +43,16 @@ def player_tab(tournament: Tournament) -> None:
                 ui.label("Cliquez sur un joueur pour le modifier ou supprimer.").classes(
                     "text[var(--text-sm)] text-[var(--color-muted-foreground)]"
                 )
-            with ui.link("", "/players/new").classes("primary-btn"):
-                ui.icon("person_add")
-                ui.label("Ajouter un joueur")
+            if tournament.state == State.NOT_STARTED:
+                with ui.link("", "/players/new").classes("primary-btn"):
+                    ui.icon("person_add")
+                    ui.label("Ajouter un joueur")
 
         with ui.element("div").classes("table-container w-full"):
-            ui.table(columns=columns, rows=rows, row_key="licence").props(
-                "flat dark no-data-label='Aucun participant inscrit'"
-            ).classes("table").on("rowClick", on_row_click)
+            row = (
+                ui.table(columns=columns, rows=rows, row_key="licence")
+                .props("flat dark no-data-label='Aucun participant inscrit'")
+                .classes("table")
+            )
+            if tournament.state == State.NOT_STARTED:
+                row.on("rowClick", on_row_click)

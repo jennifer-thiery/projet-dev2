@@ -28,6 +28,10 @@ def run(tournament: Tournament, demo: bool = False):
         bracket = tournament.brackets[BracketType.index_from_name(bracket_type.upper())]
         pool_details_page(bracket.pools[(int(pool_id) - 1)], bracket.type)
 
+    @ui.page("/")
+    def index():
+        ui.navigate.to("/tournament")
+
     @ui.page("/{_:path}")
     def interface():
         links = {}
@@ -86,4 +90,4 @@ def run(tournament: Tournament, demo: bool = False):
         with ui.column().classes("w-full min-h-screen bg-[var(--color-surface)]"):
             ui.sub_pages(routes).classes("w-full")
 
-    ui.run(dark=True, native=True, reload=True, title=tournament.name)
+    ui.run(dark=True, native=True, reload=True, title=tournament.name, show="/tournament")
