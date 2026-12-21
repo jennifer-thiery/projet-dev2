@@ -89,11 +89,30 @@ def tournament_tab(tournament: Tournament, on_bracket_generation=lambda: None):
 
     @ui.refreshable
     def display_action_btns():
+        with (
+            ui.dialog() as confirm_dialog,
+            ui.card().classes(
+                "max-w-md gap-4 p-6 border border-[var(--color-border)] rounded-xl bg-[var(--color-surface)] text-[var(--color-foreground)]"
+            ),
+        ):
+            with ui.row().classes("items-center gap-3"):
+                ui.icon("warning").classes("text-red-400 text-2xl")
+                ui.label("Supprimer ce joueur ?").classes("text-lg text-[var(--color-foreground)] font-semibold")
+
+            ui.label(
+                "Êtes-vous sûr de vouloir supprimer le tournoi (cela supprimera aussi les joueurs enregistrés) ? Cette action est irréversible."
+            ).classes("text-sm text-[var(--color-foreground)]")
+
+            with ui.row().classes("w-full justify-end gap-3 pt-2"):
+                ui.button("Annuler", on_click=confirm_dialog.close).props("flat color=grey-5").classes("rounded-md")
+                ui.button("Oui, supprimer", icon="delete", on_click=erase_tournament).props(
+                    "unelevated color=negative"
+                ).classes("rounded-md")
         if all(len(b.players) == 0 for b in tournament.brackets):
             return
 
         with (
-            ui.button(on_click=lambda: erase_tournament())
+            ui.button(on_click=confirm_dialog.open)
             .props("unelevated no-caps color=none")
             .classes("border border-red-800/70 rounded-md")
         ):
@@ -133,6 +152,9 @@ def tournament_tab(tournament: Tournament, on_bracket_generation=lambda: None):
         return
 
     def add_players_to_brackets() -> None:
+        if not len(tournament.all_players):
+            ui.notify("Je vous arrête tout de suite, il n'y pas de joueurs")
+            return
         try:
             tournament.add_players_to_brackets()
             saved_tournament = load_tournament()
