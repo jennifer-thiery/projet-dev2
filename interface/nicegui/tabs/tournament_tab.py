@@ -12,17 +12,12 @@ from domain.tournament import Tournament
 @ui.refreshable
 def tournament_tab(tournament: Tournament, on_bracket_generation=lambda: None):
     @ui.refreshable
-    def tournament_state():
-        if not all(len(b.players) == 0 for b in tournament.brackets):
-            ui.label(tournament.state)
-
-    @ui.refreshable
     def display_brackets_cards():
-        # if brackets not generted yet
+        # if brackets not generated yet
         if all(len(b.players) < 6 for b in tournament.brackets):
             with ui.column().classes("w-full h-full items-center justify-center gap-1"):
-                ui.label("Pas asser de joueurs dans le tounoi.").classes("text-lg font-semibold")
-                ui.label("Vous devez ajouter des joueurs pour voir les tableaux").classes(
+                ui.label("Pas assez de joueurs dans le tournoi.").classes("text-lg font-semibold")
+                ui.label("Ajoutez des joueurs pour voir les tableaux.").classes(
                     "text-sm text-[var(--color-muted-foreground)]"
                 )
             return
@@ -34,7 +29,11 @@ def tournament_tab(tournament: Tournament, on_bracket_generation=lambda: None):
                 with ui.card().classes(
                     "w-full border border-[var(--color-border)] rounded-md bg-transparent no-shadow p-6"
                 ):
-                    is_finished = bracket.current_state == MatchType.FINAL and bracket.matches[-1].is_played()
+                    is_finished = (
+                        bracket.current_state == MatchType.FINAL
+                        and bool(bracket.matches)
+                        and bracket.matches[-1].is_played()
+                    )
 
                     # Bracket and state badge
                     with ui.row().classes("w-full items-center justify-between"):
@@ -123,22 +122,36 @@ def tournament_tab(tournament: Tournament, on_bracket_generation=lambda: None):
         ):
             ui.icon("delete", color="red-800")
             ui.tooltip("Réinitialiser le tournoi").classes("bg-[var(--color-background)]")
-        with (
-            ui.button(on_click=lambda: export_gui())
-            .props("unelevated no-caps color=none")
-            .classes("border border-[var(--color-primary)] rounded-md")
-        ):
-            ui.icon("r_ios_share", color="var(--color-primary)")
-            ui.tooltip("Exporter le tournoi").classes("bg-[var(--color-background)]")
-        ui.button(
-            "Démarrer le tournoi",
-            icon="play_arrow",
-            on_click=start_tournament,
-        ).props("unelevated no-caps color=none").classes("primary-btn")
+
+        if tournament.state == State.FINISHED:
+            with (
+                ui.button(on_click=lambda: export_gui())
+                .props("unelevated no-caps color=none")
+                .classes("border border-[var(--color-primary)] rounded-md")
+            ):
+                ui.icon("r_ios_share", color="var(--color-primary)")
+                ui.tooltip("Exporter le tournoi").classes("bg-[var(--color-background)]")
+
+        if tournament.state == State.NOT_STARTED:
+            ui.button(
+                "Démarrer le tournoi",
+                icon="play_arrow",
+                on_click=start_tournament,
+            ).props("unelevated no-caps color=none").classes("primary-btn")
+
+    def check_tournament_finished():
+        if tournament.state != State.IN_PROGRESS:
+            return
+
+        brackets = [b for b in tournament.brackets if len(b.players) >= 6]
+        if all(b.matches and b.matches[-1].type == MatchType.FINAL and b.matches[-1].is_played() for b in brackets):
+            tournament.finish_tournament()
 
     def start_tournament():
+        if not len(tournament.all_players):
+            ui.notify("Je vous arrête tout de suite, il n'y pas assez de joueurs")
+            return
         tournament.start_tournament()
-        tournament_state.refresh()
         display_brackets_cards.refresh()
         display_action_btns.refresh()
         on_bracket_generation()
@@ -154,7 +167,6 @@ def tournament_tab(tournament: Tournament, on_bracket_generation=lambda: None):
         for bracket in tournament.brackets:
             bracket.clear()
         ui.notify("Le tournoi a été supprimé.")
-        tournament_state.refresh()
         display_brackets_cards.refresh()
         display_action_btns.refresh()
         on_bracket_generation()
@@ -165,9 +177,6 @@ def tournament_tab(tournament: Tournament, on_bracket_generation=lambda: None):
         return
 
     def add_players_to_brackets() -> None:
-        if not len(tournament.all_players):
-            ui.notify("Je vous arrête tout de suite, il n'y pas de joueurs")
-            return
         try:
             tournament.add_players_to_brackets()
             saved_tournament = load_tournament()
@@ -181,12 +190,14 @@ def tournament_tab(tournament: Tournament, on_bracket_generation=lambda: None):
             bracket.matches[:] = saved_bracket.matches
         on_bracket_generation()
 
+    if tournament.state == State.NOT_STARTED:
+        add_players_to_brackets()
+    check_tournament_finished()
+
     with ui.column().classes("tab-content"):
         with ui.row().classes("w-full flex flex-wrap items-center justify-between gap-4"):
             ui.label("Tournoi").classes("tab-title")
-            tournament_state()
             with ui.row().classes("items-center gap-4"):
                 display_action_btns()
-        add_players_to_brackets()
 
-        display_brackets_cards()
+            display_brackets_cards()

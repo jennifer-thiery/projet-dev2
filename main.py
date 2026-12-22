@@ -4,14 +4,6 @@ from sqlite3 import Error
 from data.action_db_tournament import load_tournament
 
 
-def launch_tui():
-    print("Lancement de l'interface (TUI)")
-
-
-def launch_gui():
-    print("Lancement de l'interface (GUI)")
-
-
 def main():
     parser = argparse.ArgumentParser(description="Gestionnaire de tournoi de tennis de table")
 

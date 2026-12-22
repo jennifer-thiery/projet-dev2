@@ -81,13 +81,13 @@ def run(tournament: Tournament, demo: bool = False):
             path = f"/{bracket.type.name.lower()}"
             routes[path] = lambda p=path, b=bracket: change_page(p, bracket_page, b)
 
-        list_tab = ["/tournament", "/players", "/demo"]
+        list_tab = ["/tournament", "/players"]
         if demo:
-            list_tab.append("/k")
+            list_tab.append("/demo")
         for path in list_tab:
             routes[path] = lambda p=path: change_page("/", home_page, tournament, demo, p, bracket_links.refresh)
 
         with ui.column().classes("w-full min-h-screen bg-[var(--color-surface)]"):
             ui.sub_pages(routes).classes("w-full")
 
-    ui.run(dark=True, native=True, reload=True, title=tournament.name, show="/tournament")
+    ui.run(dark=True, native=True, reload=False, title=tournament.name)  # Remove reload because too much bugs

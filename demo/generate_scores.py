@@ -44,13 +44,11 @@ def generate_scores_pools(tournament: Tournament) -> None:
                     save_match_result(bracket.type, match)
 
 
-def generate_scores_bracket(tournament: Tournament, final: bool = False) -> None:
+def generate_scores_bracket(tournament: Tournament) -> None:
     for bracket in tournament.brackets:
         first_index = (bracket.matches[0].type if bracket.matches else bracket.first_final_round()) or MatchType.FINAL
-        for i in range(first_index.index, MatchType.FINAL.index):
+        for i in range(first_index.index, MatchType.FINAL.index + 1):
             for match in bracket.get_all_matches_from_type(MatchType.get_type_from_index(i)):
                 result_random(match)
                 save_match_result(bracket.type, match)
             bracket.create_matches_from_qualified()
-        if final:
-            result_random(bracket.get_all_matches_from_type(MatchType.FINAL)[0])
