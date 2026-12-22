@@ -164,6 +164,7 @@ def tournament_tab(tournament: Tournament, on_bracket_generation=lambda: None):
             return
 
         tournament.all_players.clear()
+        tournament.reset_state()
         for bracket in tournament.brackets:
             bracket.clear()
         ui.notify("Le tournoi a été supprimé.")
