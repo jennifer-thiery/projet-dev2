@@ -7,6 +7,7 @@ from domain.enums import MatchType
 from domain.match import Match
 from domain.player import Player
 from interface.nicegui.components.score_dialog import score_dialog
+from interface.nicegui.components.winner_dialog import winner_dialog
 
 
 def final_phase_tab(bracket: Bracket) -> None:
@@ -27,7 +28,14 @@ def final_phase_tab(bracket: Bracket) -> None:
         card = ui.column().classes("gap-2")
 
         if match is not None:
-            card.classes("cursor-pointer").on("click", lambda: score_dialog(match, bracket.type, refresh))
+
+            def on_score_save():
+                refresh()
+                if match.type == MatchType.FINAL and match.is_played():
+                    with tree:
+                        winner_dialog(bracket)
+
+            card.classes("cursor-pointer").on("click", lambda: score_dialog(match, bracket.type, on_score_save))
             scores_1, scores_2 = match.scores
             winner = match.winner
 
@@ -94,6 +102,7 @@ def final_phase_tab(bracket: Bracket) -> None:
                         compteur += 1
 
     refresh()
+    winner_dialog(bracket)
 
 
 def spacer(size: int = 1) -> None:
