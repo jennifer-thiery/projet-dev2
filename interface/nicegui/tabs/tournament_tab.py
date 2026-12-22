@@ -95,6 +95,12 @@ def tournament_tab(tournament: Tournament, on_bracket_generation=lambda: None):
 
     @ui.refreshable
     def display_action_btns():
+        def dialog():
+            if not tournament.all_players:
+                ui.notify("Pas de tournoi")
+                return
+            confirm_dialog.open()
+
         with (
             ui.dialog() as confirm_dialog,
             ui.card().classes(
@@ -103,7 +109,7 @@ def tournament_tab(tournament: Tournament, on_bracket_generation=lambda: None):
         ):
             with ui.row().classes("items-center gap-3"):
                 ui.icon("warning").classes("text-red-400 text-2xl")
-                ui.label("Supprimer ce joueur ?").classes("text-lg text-[var(--color-foreground)] font-semibold")
+                ui.label("Supprimer le tournoi?").classes("text-lg text-[var(--color-foreground)] font-semibold")
 
             ui.label(
                 "Êtes-vous sûr de vouloir supprimer le tournoi (cela supprimera aussi les joueurs enregistrés) ? Cette action est irréversible."
@@ -116,7 +122,7 @@ def tournament_tab(tournament: Tournament, on_bracket_generation=lambda: None):
                 ).classes("rounded-md")
 
         with (
-            ui.button(on_click=confirm_dialog.open)
+            ui.button(on_click=dialog)
             .props("unelevated no-caps color=none")
             .classes("border border-red-800/70 rounded-md")
         ):
@@ -149,7 +155,7 @@ def tournament_tab(tournament: Tournament, on_bracket_generation=lambda: None):
 
     def start_tournament():
         if not len(tournament.all_players):
-            ui.notify("Je vous arrête tout de suite, il n'y pas assez de joueurs")
+            ui.notify("Je vous arrête tout de suite, il n'y pas de joueurs")
             return
         tournament.start_tournament()
         display_brackets_cards.refresh()
@@ -167,7 +173,7 @@ def tournament_tab(tournament: Tournament, on_bracket_generation=lambda: None):
         tournament.reset_state()
         for bracket in tournament.brackets:
             bracket.clear()
-        ui.notify("Le tournoi a été supprimé.")
+        ui.notify("Le tournoi a été supprimé")
         display_brackets_cards.refresh()
         display_action_btns.refresh()
         on_bracket_generation()
