@@ -1,6 +1,6 @@
 from nicegui import ui
 
-from data.action_db_players import update_player_in_db,remove_player_from_db
+from data.action_db_players import remove_player_from_db, update_player_in_db
 from domain.enums import FederationRanking
 from domain.error import (
     ExistingLicenceError,
@@ -181,8 +181,7 @@ def edit_player_form(licence_number, tournament):
                     second_bracket.value == "oui",
                 )
                 update_player_in_db(
-                                        licence_number,
-,
+                    licence_number,
                     {
                         "licence_number": licence_input.value,
                         "firstname": firstname_input.value,

@@ -1,6 +1,5 @@
 from datetime import date
 
-from data.action_db_tournament import save_new_brackets
 from domain.bracket import Bracket
 from domain.enums import BracketType, State
 from domain.error import ExistingLicenceError
@@ -96,7 +95,7 @@ class Tournament:
             if player.licence_number == licence_number:
                 self.__all_players.remove(player)
 
-    def add_players_to_brackets(self) -> None:
+    def put_players_in_brackets(self) -> None:
         """Ajoute chaque joueur dans les tableaux où il est inscrit. Ensuite, il vérifie si il y a suffisament de joueurs dans chaque tableaux. Enfin, les poules de chaque tableau sont créée.
         PRE  : Aucune.
         POST : Les participants on été ajouter à leur bracket. Ensuite chaque tableau crée ses poules si il y a suffisament de joueurs.
@@ -107,6 +106,7 @@ class Tournament:
         """
 
         """Prépare le nouveau tirage, puis le sauvegarde avant de l'afficher."""
+        self.__brackets = [Bracket(bracket_type) for bracket_type in BracketType]
         for player in self.__all_players:
             for bracket_type in player.get_brackets():
                 self.__brackets[bracket_type.index].add_player(player)

@@ -31,7 +31,7 @@ class BracketsScreen(Screen):
             return
 
         try:
-            self.app.tournament.add_players_to_brackets()
+            self.app.tournament.put_players_in_brackets()
             save_new_brackets(self.app.tournament.brackets)
         except (Error, ValueError) as error:
             self.notify(f"Génération impossible ({error}).", severity="error")

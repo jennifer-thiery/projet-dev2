@@ -1,8 +1,7 @@
 import datetime
 import unittest
 
-from domain.enums import BracketType, FederationRanking, MatchType
-from domain.match import Match
+from domain.enums import BracketType
 from domain.player import Player
 from domain.tournament import Tournament
 
@@ -123,21 +122,21 @@ players = [
 class TestTournament(unittest.TestCase):
     def test_add_player_to_brackets(self):
         tournament = Tournament(players)
-        tournament.add_players_to_brackets()
+        tournament.put_players_in_brackets()
         self.assertEqual(len(tournament.brackets[BracketType.JUNIOR.index].players), 10)
         self.assertEqual(len(tournament.brackets[BracketType.JUNIOR.index].pools), 3)
         self.assertEqual(len(tournament.brackets[BracketType.BEGINNER.index].players), 6)
         self.assertEqual(len(tournament.brackets[BracketType.BEGINNER.index].pools), 2)
         tournament = Tournament(players[:6])
-        tournament.add_players_to_brackets()
+        tournament.put_players_in_brackets()
         self.assertEqual(len(tournament.brackets[BracketType.JUNIOR.index].players), 6)
         self.assertEqual(len(tournament.brackets[BracketType.JUNIOR.index].pools), 2)
         self.assertEqual(len(tournament.brackets[BracketType.BEGINNER.index].players), 6)
         tournament = Tournament()
-        tournament.add_players_to_brackets()
+        tournament.put_players_in_brackets()
         self.assertEqual(len(tournament.brackets[BracketType.JUNIOR.index].players), 0)
         tournament = Tournament(players[:5])
-        tournament.add_players_to_brackets()
+        tournament.put_players_in_brackets()
         self.assertEqual(len(tournament.brackets[BracketType.JUNIOR.index].players), 5)
 
 

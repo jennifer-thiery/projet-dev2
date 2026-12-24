@@ -19,6 +19,7 @@ class TableTennisTournamentManager(App):
     def __init__(self, tournament: Tournament, demo: bool = False) -> None:
         super().__init__()
         self.tournament = tournament
+        self.__demo = demo
 
     def reload_tournament(self, saved: bool | None = True) -> None:
         if not saved:
@@ -42,7 +43,7 @@ class TableTennisTournamentManager(App):
 
         with TabbedContent(initial="tab-general"):
             with TabPane("Général", id="tab-general"):
-                yield GeneralTab(id="container-general")
+                yield GeneralTab(id="container-general", demo=self.__demo)
             for bracket in self.tournament.brackets:
                 with TabPane(id=f"tab-{bracket.type.name.lower()}", title=bracket.type.value):
                     yield BracketTab(

@@ -9,12 +9,17 @@ from interface.textual.screens.tournament_screen import TournamentScreen
 
 
 class GeneralTab(Container):
+    def __init__(self, id, demo: bool = False):
+        super().__init__(id=id)
+        self.__demo = demo
+
     def compose(self) -> ComposeResult:
         with VerticalScroll():
             yield Button("Liste des participants", id="players")
             yield Button("Tableaux", id="brackets")
             yield Button("Tournoi", id="tournament")
-            yield Button("Demo", id="demo")
+            if self.__demo:
+                yield Button("Demo", id="demo")
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
         match event.button.id:

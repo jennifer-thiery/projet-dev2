@@ -2,7 +2,7 @@ from sqlite3 import Error
 
 from nicegui import ui
 
-from data.action_db_tournament import load_tournament
+from data.action_db_tournament import save_new_brackets
 from data.database import reset_database
 from data.match_export import export_tournament_results
 from domain.enums import MatchType, State
@@ -183,23 +183,18 @@ def tournament_tab(tournament: Tournament, on_bracket_generation=lambda: None):
         ui.notify("Le fichier a bien été exporter")
         return
 
-    def add_players_to_brackets() -> None:
+    def put_players_to_brackets() -> None:
         try:
-            tournament.add_players_to_brackets()
+            tournament.put_players_in_brackets()
             save_new_brackets(tournament.brackets)
-            saved_tournament = load_tournament()
         except (Error, ValueError) as error:
             ui.notify(f"Ajout des joueurs impossible ({error}).", severity="error")
             return
 
-        for bracket, saved_bracket in zip(tournament.brackets, saved_tournament.brackets):
-            bracket.players[:] = saved_bracket.players
-            bracket.pools[:] = saved_bracket.pools
-            bracket.matches[:] = saved_bracket.matches
         on_bracket_generation()
 
     if tournament.state == State.NOT_STARTED:
-        add_players_to_brackets()
+        put_players_to_brackets()
     check_tournament_finished()
 
     with ui.column().classes("tab-content"):

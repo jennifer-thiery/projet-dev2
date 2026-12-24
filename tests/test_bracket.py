@@ -3,7 +3,6 @@ import unittest
 
 from domain.bracket import Bracket
 from domain.enums import BracketType, FederationRanking
-from domain.match import Match
 from domain.player import Player
 
 players = [
