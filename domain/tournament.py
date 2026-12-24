@@ -103,6 +103,11 @@ class Tournament:
         return self.__brackets
 
     def add_player_to_bracket(self, player, bracket) -> None:
+        """Ajoute chaque joueur dans les tableaux où il est inscrit et les poules de chaque tableau sont créée.
+
+        PRE : aucune.
+        POST : les participants on été ajouter à leur bracket. Ensuite chaque tableau crée ses poules.
+        """
         match bracket:
             case BracketType.JUNIOR:
                 self.__brackets[0].add_player(player)
