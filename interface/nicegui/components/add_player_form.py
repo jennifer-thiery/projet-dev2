@@ -1,5 +1,6 @@
 from nicegui import ui
 
+from data.action_db_players import add_player_to_db
 from domain.enums import FederationRanking
 from domain.error import (
     ExistingLicenceError,
@@ -144,6 +145,19 @@ def add_player_form(tournament):
                     second_bracket.value == "oui",
                 )
                 tournament.add_player_to_tournament(new_player)
+                add_player_to_db(
+                    {
+                        "licence_number": new_player.licence_number,
+                        "firstname": new_player.firstname,
+                        "lastname": new_player.lastname,
+                        "birthdate": new_player.birthdate.strftime("%Y-%m-%d"),
+                        "club": new_player.club,
+                        "federation_ranking": new_player.federation_ranking,
+                        "email": new_player.email,
+                        "phone_number": new_player.phone_number,
+                        "second_bracket": new_player.second_bracket,
+                    }
+                )
                 tournament_tab.refresh()
                 ui.navigate.to("/players")
 

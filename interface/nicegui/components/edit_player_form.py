@@ -1,5 +1,6 @@
 from nicegui import ui
 
+from data.action_db_players import update_player_in_db,remove_player_from_db
 from domain.enums import FederationRanking
 from domain.error import (
     ExistingLicenceError,
@@ -47,6 +48,7 @@ def edit_player_form(licence_number, tournament):
 
     def delete_player():
         tournament.delete_player_from_tournament(licence_number)
+        remove_player_from_db(licence_number)
         confirm_dialog.close()
         ui.notify("Joueur supprimé", type="positive")
         ui.navigate.to("/players")
@@ -177,6 +179,21 @@ def edit_player_form(licence_number, tournament):
                     email_input.value,
                     phone_input.value,
                     second_bracket.value == "oui",
+                )
+                update_player_in_db(
+                                        licence_number,
+,
+                    {
+                        "licence_number": licence_input.value,
+                        "firstname": firstname_input.value,
+                        "lastname": lastname_input.value,
+                        "birthdate": birthdate_obj,
+                        "club": club_input.value,
+                        "federation_ranking": ranking_select.value,
+                        "email": email_input.value,
+                        "phone_number": phone_input.value,
+                        "second_bracket": second_bracket.value == "oui",
+                    },
                 )
                 tournament_tab.refresh()
                 ui.navigate.to("/players")

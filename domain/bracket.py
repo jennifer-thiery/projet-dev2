@@ -35,6 +35,15 @@ class Bracket:
         return self.__current_state
 
     def is_player_in(self, licence_number) -> int:
+        """
+        Pre : on reçoit licence_number (8 chiffres)
+        Post : - renvoi l'index du player dont la licence est licence_number.
+               - renvoi -1 si licence_number n'est pas présent.
+        | licence_number | liste des joueurs | Valeur de retour |
+        | :--- | :--- | :--- |
+        | 78945123 | [Player(45879856),Player(87564521),Player(98562345)] | -1 |
+        | 98562345 | [Player(45879856),Player(87564521),Player(98562345)] | 2 |
+        """
         for i, player in enumerate(self.players):
             if player.licence_number == licence_number:
                 return i

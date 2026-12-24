@@ -6,6 +6,7 @@ from textual.screen import Screen
 from textual.validation import ValidationResult, Validator
 from textual.widgets import Button, Checkbox, Footer, Header, Input, Label, Select, Static
 
+from data.action_db_players import add_player_to_db, remove_player_from_db, update_player_in_db
 from domain.enums import FederationRanking
 from domain.error import (
     ExistingLicenceError,
@@ -137,10 +138,37 @@ class AddPlayerForm(Screen[bool]):
                 second_bracket = self.get_widget_by_id("second_bracket", Checkbox).value
                 if self.__player is None:
                     self.app.tournament.add_player_to_tournament(Player(**fields, second_bracket=second_bracket))
+                    add_player_to_db(
+                        {
+                            "licence_number": fields["licence_number"],
+                            "firstname": fields["firstname"],
+                            "lastname": fields["lastname"],
+                            "birthdate": fields["birthdate"],
+                            "club": fields["club"],
+                            "federation_ranking": fields["federation_ranking"],
+                            "email": fields["email"],
+                            "phone_number": fields["phone_number"],
+                            "second_bracket": second_bracket,
+                        }
+                    )
                     self.notify("Participant ajouté.")
                 else:
                     self.app.tournament.edit_player(
                         self.__player.licence_number, **fields, second_bracket=second_bracket
+                    )
+                    update_player_in_db(
+                        self.__player.licence_number,
+                        {
+                            "licence_number": fields["licence_number"],
+                            "firstname": fields["firstname"],
+                            "lastname": fields["lastname"],
+                            "birthdate": fields["birthdate"],
+                            "club": fields["club"],
+                            "federation_ranking": fields["federation_ranking"],
+                            "email": fields["email"],
+                            "phone_number": fields["phone_number"],
+                            "second_bracket": second_bracket,
+                        },
                     )
                     self.notify("Participant modifié.")
             except (Error, ValueError) as error:
@@ -154,6 +182,7 @@ class AddPlayerForm(Screen[bool]):
         if confirmed and self.__player is not None:
             try:
                 self.app.tournament.delete_player_from_tournament(self.__player.licence_number)
+                remove_player_from_db(self.__player.licence_number)
             except (Error, ValueError) as error:
                 self.notify(f"Suppression impossible ({error}).", severity="error")
                 return

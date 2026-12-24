@@ -186,6 +186,7 @@ def tournament_tab(tournament: Tournament, on_bracket_generation=lambda: None):
     def add_players_to_brackets() -> None:
         try:
             tournament.add_players_to_brackets()
+            save_new_brackets(tournament.brackets)
             saved_tournament = load_tournament()
         except (Error, ValueError) as error:
             ui.notify(f"Ajout des joueurs impossible ({error}).", severity="error")

@@ -1,10 +1,5 @@
 from datetime import date
 
-from data.action_db_players import (
-    add_player_to_db,
-    remove_player_from_db,
-    update_player_in_db,
-)
 from data.action_db_tournament import save_new_brackets
 from domain.bracket import Bracket
 from domain.enums import BracketType, State
@@ -57,19 +52,6 @@ class Tournament:
         POST :  Ajoute un nouveau participant dans la liste des joueurs (directement dans la db).
                 Ne revoie rien
         """
-        add_player_to_db(
-            {
-                "licence_number": new_player.licence_number,
-                "firstname": new_player.firstname,
-                "lastname": new_player.lastname,
-                "birthdate": new_player.birthdate.strftime("%Y-%m-%d"),
-                "club": new_player.club,
-                "federation_ranking": new_player.federation_ranking,
-                "email": new_player.email,
-                "phone_number": new_player.phone_number,
-                "second_bracket": new_player.second_bracket,
-            }
-        )
         self.__all_players.append(new_player)
 
     def edit_player(
@@ -91,20 +73,7 @@ class Tournament:
               and all the other parameters values can be the same as the value in player.
         POST : Met à jour le joueur dans la base. Ne renvoie rien.
         """
-        update_player_in_db(
-            p_licence_number,
-            {
-                "licence_number": licence_number,
-                "firstname": firstname,
-                "lastname": lastname,
-                "birthdate": birthdate.strftime("%Y-%m-%d"),
-                "club": club,
-                "federation_ranking": federation_ranking,
-                "email": email,
-                "phone_number": phone_number,
-                "second_bracket": second_bracket,
-            },
-        )
+
         for player in self.__all_players:  # player references the dict Player inside of all_players
             if player.licence_number == p_licence_number:
                 player.licence_number = licence_number
@@ -115,7 +84,7 @@ class Tournament:
                 player.federation_ranking = federation_ranking
                 player.email = email
                 player.phone_number = phone_number
-                player.second_bracket
+                player.second_bracket = second_bracket
                 break
 
     def delete_player_from_tournament(self, licence_number: str) -> None:
@@ -123,33 +92,34 @@ class Tournament:
         PRE  : licence_number as its name implies is the licence number of the player to be deleted
         POST : Le joueur est supprimé de la base. Ne renvoie rien.
         """
-        remove_player_from_db(licence_number)
         for player in self.__all_players:
             if player.licence_number == licence_number:
                 self.__all_players.remove(player)
 
     def add_players_to_brackets(self) -> None:
-        """Ajoute chaque joueur dans les tableaux où il est inscrit et les poules de chaque tableau sont créée.
+        """Ajoute chaque joueur dans les tableaux où il est inscrit. Ensuite, il vérifie si il y a suffisament de joueurs dans chaque tableaux. Enfin, les poules de chaque tableau sont créée.
         PRE  : Aucune.
-        POST : Les participants on été ajouter à leur bracket. Ensuite chaque tableau crée ses poules.
+        POST : Les participants on été ajouter à leur bracket. Ensuite chaque tableau crée ses poules si il y a suffisament de joueurs.
+
+        | valeur de départ | Données du joueur | Valeur de retour |
+        | :--- | :--- | :--- |
+        | Aucun | Les joueurs on été ajouter à leur tableau | Aucune |
         """
 
         """Prépare le nouveau tirage, puis le sauvegarde avant de l'afficher."""
-        brackets = [Bracket(bracket_type) for bracket_type in BracketType]
         for player in self.__all_players:
             for bracket_type in player.get_brackets():
-                brackets[bracket_type.index].add_player(player)
-        self.check_enough_players(brackets)
-        for bracket in brackets:
+                self.__brackets[bracket_type.index].add_player(player)
+        self.check_enough_players()
+        for bracket in self.__brackets:
             if len(bracket.players) >= 6:
                 bracket.create_pools()
-        save_new_brackets(brackets)
 
-    def check_enough_players(self, brackets: list[Bracket]) -> None:
-        for bracket in brackets:
+    def check_enough_players(self) -> None:
+        for bracket in self.__brackets:
             if len(bracket.players) < 6:
                 new_index = bracket.type.index + 1
-                if new_index == len(brackets):
+                if new_index == len(self.__brackets):
                     new_index -= 2
                 elif new_index == BracketType.JUNIOR.index + 1:
                     for player in bracket.players:
@@ -158,8 +128,8 @@ class Tournament:
                             for new_bracket in player.get_brackets():
                                 new_bracket.add_player(player)
                 for player in bracket.players:
-                    if brackets[new_index].is_player_in(player.licence_number) == -1:
-                        brackets[new_index].add_player(player)
+                    if self.__brackets[new_index].is_player_in(player.licence_number) == -1:
+                        self.__brackets[new_index].add_player(player)
 
     @property
     def state(self) -> State:

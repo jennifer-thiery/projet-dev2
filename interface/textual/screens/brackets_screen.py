@@ -5,6 +5,8 @@ from textual.containers import Horizontal, Vertical, VerticalScroll
 from textual.screen import Screen
 from textual.widgets import Button, Footer, Header, Label, ListItem, ListView
 
+from data.action_db_tournament import save_new_brackets
+
 
 class BracketsScreen(Screen):
     TITLE = "Tableaux"
@@ -30,13 +32,12 @@ class BracketsScreen(Screen):
 
         try:
             self.app.tournament.add_players_to_brackets()
+            save_new_brackets(self.app.tournament.brackets)
         except (Error, ValueError) as error:
             self.notify(f"Génération impossible ({error}).", severity="error")
             return
-        self.app.reload_tournament()
         self.notify("Poules générées et tournoi sauvegardé.")
 
-        self.app.reload_tournament()
         await self.refresh_lists()
 
     async def refresh_lists(self) -> None:
