@@ -9,7 +9,7 @@ from domain.player import Player
 class Tournament:
     def __init__(self, players: list[Player] = None):  # list[Player] for test if player exists
         self.__name: str = "Open de la Saint-Nicolas"
-        self.__all_players: list[Player] = list(players) if players else []
+        self.__all_players: list[Player] = list(players) if players else []  # Holds the reference of each players
         self.__brackets = [Bracket(bracket_type) for bracket_type in BracketType]
         self.__state: State = State.NOT_STARTED
 
@@ -34,9 +34,9 @@ class Tournament:
             raise ExistingLicenceError(licence_number)
 
     def player_pointer(self, licence_number: str) -> Player | None:
-        """Returns the specified player
-        PRE : The licence_number of the player we want to fetch
-        POST : Returns the player with the specified licence number
+        """Renvoie le joueur spécifié
+        PRE : licence_number suit le format de numéro de licence.
+        POST : Retourne le joueur spécifié ou None si aucun joueur ne correspond
         """
         for player in self.__all_players:
             if player.licence_number == licence_number:
@@ -66,14 +66,12 @@ class Tournament:
         phone_number: str,
         second_bracket: bool,
     ) -> None:
-        """Modifies the specified player
-        PRE : p_licence_number is the licence number of the player as it is in the player object at the moment of call
-              licence_number is the potentially new licence number (can be the same as p_licence_number)
-              and all the other parameters values can be the same as the value in player.
-        POST : Met à jour le joueur dans la base. Ne renvoie rien.
+        """Modifie le joueur spécifié.
+        PRE : tout les paramètres non vide et qui suivent les formats spécifique à chaque élément.
+        POST : Met à jour l'objet player spécifié. Ne renvoie rien.
         """
 
-        for player in self.__all_players:  # player references the dict Player inside of all_players
+        for player in self.__all_players:  # player references the object Player inside of all_players
             if player.licence_number == p_licence_number:
                 player.licence_number = licence_number
                 player.firstname = firstname
@@ -87,13 +85,14 @@ class Tournament:
                 break
 
     def delete_player_from_tournament(self, licence_number: str) -> None:
-        """Supprime un joueur de la base.
-        PRE  : licence_number as its name implies is the licence number of the player to be deleted
-        POST : Le joueur est supprimé de la base. Ne renvoie rien.
+        """Supprime un joueur de la list all_player.
+        PRE  : licence_number est une licence existante dans all_player.
+        POST : Le joueur est supprimé de all_player. Ne renvoie rien.
         """
-        for player in self.__all_players:
+        for i, player in enumerate(self.__all_players):
             if player.licence_number == licence_number:
-                self.__all_players.remove(player)
+                del self.__all_players[i]
+                break
 
     def put_players_in_brackets(self) -> None:
         """Ajoute chaque joueur dans les tableaux où il est inscrit. Ensuite, il vérifie si il y a suffisament de joueurs dans chaque tableaux. Enfin, les poules de chaque tableau sont créée.

@@ -1,3 +1,4 @@
+import copy
 import datetime
 import unittest
 
@@ -120,6 +121,61 @@ players = [
 
 
 class TestTournament(unittest.TestCase):
+    def test_player_pointer(self):
+        tournament = Tournament(copy.deepcopy(players))
+        self.assertIsNotNone(tournament.player_pointer("12345678"))
+        self.assertIsNone(tournament.player_pointer("84295691"))
+
+    def test_delete_player(self):
+        tournament = Tournament(copy.deepcopy(players))
+
+        tournament.delete_player_from_tournament("12345678")
+        self.assertIsNone(tournament.player_pointer("12345678"))
+
+    def test_edit_player(self):
+        tournament = Tournament(copy.deepcopy(players))
+
+        self.assertEqual(tournament.player_pointer("12345678").lastname, "l'eclair")
+
+        tournament.edit_player(
+            "12345678",
+            "84295692",
+            "Charles",
+            "L'éclaire au chocolat",
+            datetime.date(2007, 10, 26),
+            "Club Rajeux",
+            "NC",
+            "les.éclaires.c.est.trop.bon@choco.be",
+            "0471234567",
+            False,
+        )
+        self.assertIsNone(tournament.player_pointer("12345678"))
+
+        player = tournament.player_pointer("84295692")
+        self.assertEqual(player.licence_number, "84295692")
+        self.assertEqual(player.firstname, "Charles")
+        self.assertEqual(player.lastname, "L'éclaire au chocolat")
+        self.assertEqual(player.birthdate, datetime.date(2007, 10, 26))
+        self.assertEqual(player.club, "Club Rajeux")
+        self.assertEqual(player.federation_ranking, "NC")
+        self.assertEqual(player.email, "les.éclaires.c.est.trop.bon@choco.be")
+        self.assertEqual(player.phone_number, "0471234567")
+        self.assertEqual(player.second_bracket, False)
+
+        tournament.edit_player(
+            "12345678",
+            "84295691",
+            "Charles",
+            "L'éclaire au chocolat",
+            datetime.date(2007, 10, 26),
+            "Club Rajeux",
+            "NC",
+            "les.éclaires.c.est.trop.bon@choco.be",
+            "0471234567",
+            False,
+        )
+        self.assertIsNone(tournament.player_pointer("84295691"))
+
     def test_add_player_to_brackets(self):
         tournament = Tournament(players)
         tournament.put_players_in_brackets()
