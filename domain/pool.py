@@ -32,18 +32,15 @@ class Pool:
         self.__players.append(player)
 
     def create_matches(self) -> None:
-        """Génère les matchs de la poule pour toutes les paires de joueurs.
+        """Génère les matchs de la poule.
 
-        Chaque joueur de la poule affronte une unique fois chacun des
-        autres joueurs inscrits (tournoi toutes rondes).
-
-        PRE : aucune.
-        POST : crée et ajoute à self.__matches une instance de Match de
-               type MatchType.POOL pour chaque paire unique de joueurs de
-               self.__players, avec un identifiant séquentiel de la forme
-               "poule_<id>_match_<n>" (où n commence à 1). Si moins de
-               2 joueurs sont inscrits, aucun match n'est ajouté.
-               Ne renvoie rien.
+        PRE :
+            - self.__matches est vide.
+        POST :
+            - 3 joueurs : ajoute 3 Match (MatchType.POOL, id "poule_<id>_match_1" à "match_3") pour chaque paire unique.
+            - 4 joueurs : ajoute 6 Match (MatchType.POOL, id "poule_<id>_match_1" à "match_6") pour chaque paire unique.
+            - Autre nombre de joueurs : aucun match ajouté.
+            - Ne renvoie rien.
         """
         id_nbr = 1
         if len(self.__players) == 4:  # 4 joueurs dans la poule
@@ -76,6 +73,17 @@ class Pool:
                 id_nbr += 1
 
     def ranking(self) -> list[tuple]:
+        """Calcule le classement des joueurs de la poule.
+
+        PRE :
+            - Les joueurs des matchs de self.__matches appartiennent à self.__players.
+            - Chaque match terminé a un winner dans match.players et un attribut scores de 2 nombres.
+        POST :
+            - Renvoie une liste de tuples (player, played, wins, losses, points) pour chaque joueur de self.__players.
+            - Liste triée par points décroissants (ordre d'inscription conservé si égalité).
+            - Les matchs dont winner vaut None sont ignorés.
+            - Ne modifie pas l'état de la poule.
+        """
         stats = {}
         for player in self.__players:
             stats[player] = {"player": player, "played": 0, "wins": 0, "losses": 0, "points": 0}

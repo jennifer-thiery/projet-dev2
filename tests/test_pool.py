@@ -80,7 +80,7 @@ class TestPool(unittest.TestCase):
             self.create_player("12345678", "Chales", "Premier"),
             self.create_player("87654321", "Natan", "Second"),
             self.create_player("12348765", "Antoin", "Troisieme"),
-            self.create_player("87651234", "Geniphèr", "Quatrieme"),
+            self.create_player("87651234", "Genipher", "Quatrieme"),
         ]
         for player in players:
             pool.add_player(player)
@@ -137,6 +137,90 @@ class TestPool(unittest.TestCase):
         pool.create_matches()
 
         self.assertEqual(pool.matches, [])
+
+    def test_pool_add_multiple_players(self):
+        pool = Pool(1)
+        player1 = self.create_player("12345678", "Chales", "Premier")
+        player2 = self.create_player("87654321", "Natan", "Second")
+
+        pool.add_player(player1)
+        pool.add_player(player2)
+
+        self.assertEqual(pool.players, [player1, player2])
+
+    def test_pool_add_duplicate_player(self):
+        pool = Pool(1)
+        player = self.create_player("12345678", "Chales", "Premier")
+
+        pool.add_player(player)
+        pool.add_player(player)
+
+        self.assertEqual(pool.players, [player, player])
+
+    def test_pool_generation_with_one_player(self):
+        pool = Pool(1)
+        pool.add_player(self.create_player("12345678", "Chales", "Premier"))
+
+        pool.create_matches()
+
+        self.assertEqual(pool.matches, [])
+
+    def test_pool_generation_with_five_players(self):
+        pool = Pool(1)
+        for i in range(5):
+            pool.add_player(self.create_player(f"1234567{i}", f"Joueur{i}", "Test"))
+
+        pool.create_matches()
+
+        self.assertEqual(pool.matches, [])
+
+    def test_ranking_partial_matches(self):
+        pool = Pool(1)
+        players = [
+            self.create_player("12345678", "Chales", "Premier"),
+            self.create_player("87654321", "Natan", "Second"),
+            self.create_player("12348765", "Antoin", "Troisieme"),
+        ]
+        for player in players:
+            pool.add_player(player)
+        pool.create_matches()
+
+        # pool.matches[0] player 0 vs player 2 -> player 0 gagne 3-1
+        pool.matches[0].record_result([(11, 5), (5, 11), (5, 11), (5, 11)])
+
+        self.assertEqual(
+            pool.ranking(),
+            [
+                (players[0], 1, 1, 0, 3),
+                (players[2], 1, 0, 1, 1),
+                (players[1], 0, 0, 0, 0),
+            ],
+        )
+
+    def test_ranking_all_matches_played(self):
+        pool = Pool(1)
+        players = [
+            self.create_player("12345678", "Chales", "Premier"),
+            self.create_player("87654321", "Natan", "Second"),
+            self.create_player("12348765", "Antoin", "Troisieme"),
+        ]
+        for player in players:
+            pool.add_player(player)
+        pool.create_matches()
+
+        # matches : [p2, p0], [p0, p1], [p1, p2]
+        pool.matches[0].record_result([(11, 5), (5, 11), (5, 11), (5, 11)])  # p0 (3-1)
+        pool.matches[1].record_result([(11, 5), (5, 11), (11, 5), (5, 11), (11, 5)])  # p0 (3-2)
+        pool.matches[2].record_result([(11, 5), (11, 5), (11, 5)])  # p1 (3-0)
+
+        self.assertEqual(
+            pool.ranking(),
+            [
+                (players[0], 2, 2, 0, 6),
+                (players[1], 2, 1, 1, 5),
+                (players[2], 2, 0, 2, 1),
+            ],
+        )
 
 
 if __name__ == "__main__":
