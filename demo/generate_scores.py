@@ -49,6 +49,7 @@ def generate_scores_bracket(tournament: Tournament) -> None:
         first_index = (bracket.matches[0].type if bracket.matches else bracket.first_final_round()) or MatchType.FINAL
         for i in range(first_index.index, MatchType.FINAL.index + 1):
             for match in bracket.get_all_matches_from_type(MatchType.get_type_from_index(i)):
-                result_random(match)
-                save_match_result(bracket.type, match)
+                if not match.is_played():
+                    result_random(match)
+                    save_match_result(bracket.type, match)
             bracket.create_matches_from_qualified()
