@@ -67,7 +67,7 @@ class Bracket:
         """Crée la poule en serpentin.
 
         PRE : aucune.
-        POST : Crée le nombre adéquat de poule de 4 et 3 joueurs. Ajoute ensuite les joueurs en fonction de leur niveau en serpentin
+        POST : Crée le nombre adéquat de poule de 4 et 3 joueurs. Ajoute ensuite les joueurs en fonction de leur niveau en serpentin.
         """
         self.__pools = []
 
