@@ -2,7 +2,6 @@ import json
 from contextlib import closing, contextmanager
 from datetime import datetime
 
-from data.action_db_players import player_from_row
 from data.action_db_tounament import (
     PLAYER_FIELDS,
     _bracket_players,
@@ -14,6 +13,8 @@ from data.action_db_tounament import (
     _write_player,
     to_json_default,
 )
+
+from data.action_db_players import player_from_row
 from data.database import connect_db
 from domain.bracket import Bracket
 from domain.enums import BracketType, FederationRanking, MatchType
