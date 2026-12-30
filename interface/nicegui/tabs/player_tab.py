@@ -20,6 +20,7 @@ def player_tab(tournament: Tournament) -> None:
         {"name": "birthdate", "label": "Date de naissance", "field": "birthdate", "sortable": True, "align": "left"},
         {"name": "email", "label": "Email", "field": "email", "sortable": True, "align": "left"},
         {"name": "phone_number", "label": "Téléphone", "field": "phone_number", "sortable": True, "align": "left"},
+        {"name": "second_bracket", "label": "deuxième bracket", "field": "second_bracket", "align": "left"},
     ]
 
     rows = [
@@ -32,6 +33,7 @@ def player_tab(tournament: Tournament) -> None:
             "ranking": player.federation_ranking,
             "email": player.email,
             "phone_number": player.phone_number,
+            "second_bracket": "Oui" if player.second_bracket else "Non",
         }
         for player in tournament.all_players
     ]
