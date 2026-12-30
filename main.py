@@ -1,4 +1,5 @@
 import argparse
+import multiprocessing
 from sqlite3 import Error
 
 from data.action_db_tournament import load_tournament
@@ -32,4 +33,5 @@ def main():
 
 
 if __name__ in {"__main__", "__mp_main__"}:
+    multiprocessing.freeze_support()
     main()

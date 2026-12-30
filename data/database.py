@@ -1,8 +1,10 @@
 import sqlite3
+import sys
 from contextlib import closing
 from pathlib import Path
 
-FILE_PATH = Path(__file__).with_name("tournament.sqlite3")
+APP_FOLDER = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parent
+FILE_PATH = APP_FOLDER / "tournament.sqlite3"
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS players (

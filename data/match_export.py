@@ -1,7 +1,7 @@
 import csv
-import os
 
 from data.action_db_tournament import load_tournament
+from data.database import APP_FOLDER
 
 
 # fonction qui cree un fichier csv dans un dossier export et qui contient les resultats de chaque match du tournoi set par set avec les numero de license des joueurs et le score de chaque set
@@ -11,11 +11,11 @@ def export_tournament_results():
         raise ValueError("Le tournoi n'a pas pu être chargé depuis la base de données.")
 
     # Crée le dossier d'export s'il n'existe pas
-    if not os.path.exists("export"):
-        os.makedirs("export")
+    export_dir = APP_FOLDER / "export"
+    export_dir.mkdir(exist_ok=True)
 
     rows = all_matches_as_csv_rows(tournament)
-    with open("export/tournament_results.csv", "w", newline="") as csvfile:
+    with open(export_dir / "tournament_results.csv", "w", newline="") as csvfile:
         writer = csv.writer(csvfile, delimiter=";")
         writer.writerow(
             [
