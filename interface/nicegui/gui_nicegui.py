@@ -79,7 +79,7 @@ def run(tournament: Tournament, demo: bool = False):
         routes = {"/": lambda: change_page("/", home_page, tournament, demo)}
         for bracket in tournament.brackets:
             path = f"/{bracket.type.name.lower()}"
-            routes[path] = lambda p=path, b=bracket: change_page(p, bracket_page, b)
+            routes[path] = lambda p=path, i=bracket.type.index: change_page(p, bracket_page, tournament.brackets[i])
 
         list_tab = ["/tournament", "/players"]
         if demo:
