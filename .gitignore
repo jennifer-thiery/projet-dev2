@@ -6,3 +6,6 @@ data/all_players.json
 data/tournament.sqlite3*
 
 export/
+*.spec
+/build
+/dist
